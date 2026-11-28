@@ -1,0 +1,77 @@
+#!/bin/bash
+# ==============================================================================
+# VEDETTA PRO - DYNAMIC PATH RESOLVER & HEADLESS LAUNCHER (MACOS)
+# ==============================================================================
+
+ACTION="start"
+PROJECT_DIR=""
+
+# 1. First priority: Check if the .app bundle is inside the project folder
+CANDIDATE="$(cd "$(dirname "$0")/../../.." 2>/dev/null && pwd)"
+if [ -n "$CANDIDATE" ] && [ -f "$CANDIDATE/netscan.py" ] && [ -f "$CANDIDATE/vedetta_service.sh" ]; then
+    PROJECT_DIR="$CANDIDATE"
+fi
+
+# 2. Second priority: Check persistent root config ~/.vedetta_soc_root
+CONFIG_FILE="$HOME/.vedetta_soc_root"
+if [ -z "$PROJECT_DIR" ] && [ -f "$CONFIG_FILE" ]; then
+    SAVED_PATH="$(cat "$CONFIG_FILE" 2>/dev/null)"
+    if [ -n "$SAVED_PATH" ] && [ -f "$SAVED_PATH/netscan.py" ] && [ -f "$SAVED_PATH/vedetta_service.sh" ]; then
+        PROJECT_DIR="$SAVED_PATH"
+    fi
+fi
+
+# 3. Third priority: Search common user directories
+if [ -z "$PROJECT_DIR" ]; then
+    SEARCH_LOCATIONS=(
+        "$HOME/Downloads/router"
+        "$HOME/Downloads/vedetta"
+        "$HOME/Documents/router"
+        "$HOME/Documents/vedetta"
+        "$HOME/Desktop/router"
+        "$HOME/Desktop/vedetta"
+        "$HOME/router"
+        "$HOME/vedetta"
+    )
+    for loc in "${SEARCH_LOCATIONS[@]}"; do
+        if [ -f "$loc/netscan.py" ] && [ -f "$loc/vedetta_service.sh" ]; then
+            PROJECT_DIR="$loc"
+            break
+        fi
+    done
+fi
+
+# 4. Fourth priority: Use macOS Spotlight index to find netscan.py
+if [ -z "$PROJECT_DIR" ]; then
+    SPOTLIGHT_MATCH=$(mdfind "kMDItemFSName == 'netscan.py'" 2>/dev/null | head -n 1)
+    if [ -n "$SPOTLIGHT_MATCH" ]; then
+        MATCH_DIR="$(dirname "$SPOTLIGHT_MATCH")"
+        if [ -f "$MATCH_DIR/vedetta_service.sh" ]; then
+            PROJECT_DIR="$MATCH_DIR"
+        fi
+    fi
+fi
+
+# 5. Fallback: Native macOS folder prompt
+if [ -z "$PROJECT_DIR" ]; then
+    CHOSEN=$(osascript -e 'try
+        POSIX path of (choose folder with prompt "Pilih folder Vedetta Pro yang berisi netscan.py:")
+    on error
+        return ""
+    end try' 2>/dev/null)
+    if [ -n "$CHOSEN" ] && [ -f "$CHOSEN/netscan.py" ]; then
+        PROJECT_DIR="${CHOSEN%/}"
+    fi
+fi
+
+if [ -z "$PROJECT_DIR" ] || [ ! -f "$PROJECT_DIR/vedetta_service.sh" ]; then
+    osascript -e 'display alert "Vedetta Pro Error" message "Tidak dapat menemukan file netscan.py / vedetta_service.sh. Pastikan folder proyek tidak terhapus."' 2>/dev/null
+    exit 1
+fi
+
+# Update saved path for future instant launches
+echo "$PROJECT_DIR" > "$CONFIG_FILE"
+
+# Execute
+cd "$PROJECT_DIR" || exit 1
+exec "$PROJECT_DIR/vedetta_service.sh" "$ACTION"

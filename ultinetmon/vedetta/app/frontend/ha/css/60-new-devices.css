@@ -1,0 +1,87 @@
+/* Devices found panel (#card-new, inside the network card). Its .nd-list/.nd-row/.nd-ic/.nd-text/.nd-actions rows are reused by the #ignored dialog
+   (network): the plain .nd-* rules below style that dialog, #card-new restyles them in the overrides layer. */
+
+@layer layout {
+  /* Compact mode (?compact=1): no devices found card. */
+  html[data-compact] #card-new { display: none; }
+}
+
+@layer components {
+  /* The card: a ring in the icon of each row, a bar of two buttons in line with the title or aligned with row actions,
+     nothing moves when a button is pressed (the two cells of buttons, --c1 and --c2, have identical widths and gap
+     in the bar and in the rows; the progress bar has its place). */
+  #card-new {
+    --c1: 36px; --c2: 36px; --nd-gap: 6px; overflow: clip;
+  }
+
+  /* Device rows: Add and Ignore together, wrapping on narrow screens. */
+  .nd-list { padding: 4px 8px; }
+  .nd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 6px 8px; min-height: 52px; }
+  .nd-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    color: var(--warning-color); background: color-mix(in srgb, var(--warning-color) 16%, transparent); }
+  .nd-ic .mdi { width: 20px; height: 20px; }
+  .nd-text { flex: 1; min-width: 0; }
+  .nd-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nd-sub { font-size: 12px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nd-actions { display: flex; align-items: center; gap: var(--nd-gap, 6px); margin-left: auto; }
+}
+
+@layer overrides {
+  /* Panel of the network card: a divided block between the badges and the brands, not a card. Title and bar of buttons in one
+     line (they wrap on narrow widths); the MAC is never cut: the actions go under the text when there is no room. */
+  #card-new { border-top: 1px solid var(--divider-color); border-bottom: 1px solid var(--divider-color); padding: 12px 0 0; }
+  #card-new[hidden] { display: none; }
+  #card-new .card-header { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 0 0 8px; min-height: 0; }
+  #card-new .card-header .ch-text { flex: 1 1 140px; min-width: 0; }
+  /* the same size as the rest of the card text: these beat the 24px of the card title (#card-network .card-header .ch-title) */
+  #card-network #card-new .card-header .ch-title { font-size: var(--ha-font-size-m, 14px); line-height: 20px; font-weight: var(--ha-font-weight-medium, 500); }
+  #card-network #card-new .card-header .ch-sub { font-size: var(--ha-font-size-s, 12px); line-height: 16px; margin-top: 2px; color: var(--secondary-text-color); }
+  /* the icon of the title has the size of the icon of the rows (36 px, 20 px glyph) */
+  #card-network #card-new .ch-ic { width: 36px; height: 36px; margin: 0; }
+  #card-network #card-new .ch-ic .mdi { width: 20px; height: 20px; }
+  #card-new .ch-ic.ok { color: var(--success-color); background: color-mix(in srgb, var(--success-color) 18%, transparent); }
+  #card-new .nd-bar-actions, #card-new .nd-actions {
+    display: grid; grid-template-columns: var(--c1) var(--c2); gap: var(--nd-gap, 6px); align-items: center; justify-content: end; margin-left: auto; flex: none;
+  }
+  #card-new .nd-bar-actions > *, #card-new .nd-actions > * { min-height: 36px; display: flex; align-items: center; justify-content: center; min-width: 0; }
+  #card-new .nd-bar-actions > .btn, #card-new .nd-actions > .btn {
+    width: 36px; height: 36px; min-height: 36px; padding: 0; background: transparent; border: 0; color: var(--secondary-text-color); box-sizing: border-box; white-space: nowrap;
+    font-size: var(--ha-font-size-s, 12px); font-weight: var(--ha-font-weight-medium, 500); border-radius: 50%;
+  }
+  #card-new .nd-bar-actions > .btn:disabled { opacity: 0.7; }
+  #card-new .nd-list { padding: 0; }
+  #card-new .nd-row { flex-wrap: wrap; min-height: 56px; box-sizing: border-box; padding: 6px 0; gap: 4px 12px; }
+  #card-new .nd-text { flex: 1 1 130px; }
+  #card-new .nd-sub { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+  #card-new .nd-status { padding: 0; font-size: 13px; color: var(--secondary-text-color); }
+  /* Plain icon buttons as in HA: no background, the 24 px icon centred in 36 px, like the three lines of the menu (same right edge as
+     the menu button: on narrow windows the header padding is 12 and the content 16, hence the 4 px). The action that adds is blue. */
+  #card-new .nd-sym .mdi, #card-new .nd-sym svg { width: 24px; height: 24px; top: 0; }
+  #card-new .nd-sym:hover { background: var(--ha-hover); color: var(--primary-text-color); }
+  #card-new .nd-sym.nd-ok { color: var(--primary-color); }
+  @media (max-width: 440px) {
+    #card-new { --c1: 32px; --c2: 32px; }
+    #card-new .nd-bar-actions > .btn, #card-new .nd-actions > .btn { width: 32px; height: 32px; min-height: 32px; }
+    #card-new .nd-bar-actions, #card-new .nd-actions { margin-right: -4px; }
+  }
+  /* the ring */
+  #card-new .nd-row.nd-run .nd-ic, #card-new .nd-row.nd-save .nd-ic, #card-new .nd-row.nd-done .nd-ic { background: transparent; }
+  .nd-ring { width: 30px; height: 30px; }
+  .nd-ring circle { fill: none; stroke-width: 3; }
+  .nd-ring .tr { stroke: var(--divider-color); }
+  .nd-ring .sp { stroke: var(--primary-color); stroke-linecap: round; stroke-dasharray: 50 100; transform-origin: 50% 50%; animation: nd-spin 0.9s linear infinite; }
+  .nd-ring .close { stroke: var(--primary-color); stroke-linecap: round; stroke-dasharray: 82; stroke-dashoffset: 82; transform: rotate(-90deg); transform-origin: 50% 50%; animation: nd-draw 0.7s linear forwards; }
+  .nd-ring .full { stroke: var(--success-color); stroke-dasharray: 82; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .nd-ring .full.fresh { stroke-dashoffset: 82; animation: nd-draw 0.45s ease-out forwards; }
+  .nd-ring .tick { fill: none; stroke: var(--success-color); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 0; }
+  .nd-ring .tick.fresh { stroke-dashoffset: 20; animation: nd-draw 0.35s 0.3s ease-out forwards; }
+  .nd-mini { width: 18px; height: 18px; }
+  .nd-mini circle { fill: none; stroke-width: 4; }
+  .nd-mini .tr { stroke: var(--divider-color); }
+  .nd-mini .sp { stroke: var(--primary-color); stroke-linecap: round; stroke-dasharray: 50 100; transform-origin: 50% 50%; animation: nd-spin 0.9s linear infinite; }
+  @keyframes nd-spin { to { transform: rotate(360deg); } }
+  @keyframes nd-draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .nd-ring .sp, .nd-mini .sp { animation: none; }
+  }
+}

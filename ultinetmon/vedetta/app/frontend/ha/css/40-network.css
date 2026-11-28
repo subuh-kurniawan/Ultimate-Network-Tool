@@ -1,0 +1,513 @@
+/* Network card: header with the logo, "living cycle" circle, split scan button, search row with the rotating tile, filter badges,
+   brands, live pill, pause menu, the network dialogs (search methods #flows) and the ignored devices (.ig-host, inside the panel «Networks»). */
+
+@layer layout {
+  /* Compact mode (?compact=1): no brands, scan button, search or tile; smaller circle. Il menu non viene mai nascosto. */
+  html[data-compact] .search-row,
+  html[data-compact] .tile-col,
+  html[data-compact] .brands,
+  html[data-compact] #btn-scan,
+  html[data-compact] .card-tools .live { display: none; }
+  html[data-compact] .gauge { --g: 96px; }
+  html[data-compact] .gauge-value { font-size: 28px; line-height: 28px; }
+}
+
+@layer components {
+  /* Tip di stato: rimuovere la scritta "in tempo reale" e lasciare solo il tip (LED pulsante tondo da 28px). */
+  .live-text { display: none !important; }
+  .live {
+    display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; padding: 0; flex: none;
+    border: 1px solid var(--divider-color); border-radius: 50%; background: transparent; color: var(--secondary-text-color);
+  }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--disabled-text-color); flex: none; }
+  .live.ok .live-dot { background: var(--success-color); animation: live-pulse 2.4s ease-out infinite; }
+  .live.bad .live-dot { background: var(--error-color); }
+  .live.bad { color: var(--error-text-color); }
+  /* Paused: timed pause = blinking orange LED, stopped until resumed = blinking red LED (connection lost is solid red, above).
+     A paused pill always has .timed or .forever (10-core.js), and never .ok or .bad. nd-blink is in 10-base. */
+  .live.paused.timed .live-dot { background: var(--warning-color); animation: nd-blink 1.2s ease-in-out infinite; }
+  .live.paused.forever .live-dot { background: var(--error-color); animation: nd-blink 1.2s ease-in-out infinite; }
+  .live.paused.timed { color: var(--warning-text-color); }
+  .live.paused.forever { color: var(--error-text-color); }
+  /* Card tokens: the field colour of the search and the tile, and the "new device" blue. */
+  #card-network { --field: color-mix(in srgb, var(--primary-text-color) 8%, var(--card-background-color)); --new: #4dd0ff; }
+  /* Short names of the HA scale (the tokens are in 10-base.css). */
+  #card-network { --fs-xs: var(--ha-font-size-xs); --fs-s: var(--ha-font-size-s); --fs-l: var(--ha-font-size-l); --fs-xl: var(--ha-font-size-xl);
+    --fw-m: var(--ha-font-weight-medium); --r-sm: var(--ha-border-radius-sm); --r-md: var(--ha-border-radius-md); --r-xl: var(--ha-border-radius-xl); }
+
+  /* Header: the Vedetta logo, the name with the version in superscript, and the tools. */
+  .net-logo { display: block; width: 28px; height: 28px; margin-right: 12px; flex: none; }
+  .ch-title sup {
+    display: inline-block; position: relative; top: -9px; margin-left: 4px; padding: 1px 5px; border-radius: 6px; vertical-align: baseline;
+    font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.02em; color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+  }
+  /* The arc is in a group: it turns around the centre of the circle (12,12), not around the box of the arrow-and-arc figure. */
+  .spin-g { transform-box: view-box; transform-origin: 12px 12px; }
+  .icon-btn.spinning .spin-g { animation: spin 0.9s linear infinite; }
+
+  /* 1. Barra di ricerca sopra al cerchio: a tutta larghezza */
+  .search-row { width: 100%; display: flex; }
+  .search-row .search {
+    width: 100%; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 16px; border-radius: 22px;
+    background: var(--field); box-sizing: border-box;
+  }
+
+  /* 2. Hero row: cerchio a sinistra con tasto sotto, tile rotante a destra (3x alta ~178px) */
+  .hero-row { display: flex; align-items: stretch; gap: 10px; width: 100%; }
+  .gauge-col { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; flex: 0 0 126px; min-height: 178px; }
+  .gauge { --g: 132px; position: relative; width: var(--g); height: var(--g); flex: none; }
+  .gauge > svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .g-track { fill: none; stroke-width: 10; stroke-linecap: round; stroke: color-mix(in srgb, var(--secondary-text-color) 20%, transparent); }
+  .g-seg { fill: none; stroke-width: 10; stroke-linecap: round; stroke: var(--cc); background: none; cursor: pointer; transition: opacity 0.2s, filter 0.15s; }
+  .g-seg:hover { filter: brightness(1.25); }
+  /* On a phone the browser draws a translucent box around what is tapped (for an arc of the circle, the box of the arc): the buttons already turn it off
+     (.rp); the arcs, the circle, the "+N" and the brands bar are not buttons. A tap there is also no text selection and no double-tap zoom. */
+  .gauge, .g-seg, .newdot, .brands { -webkit-tap-highlight-color: transparent; }
+  .gauge, .brands { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .gauge.has-hl .g-seg:not(.hl) { opacity: 0.22; }
+  .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .gauge-value { font-size: 36px; line-height: 40px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .gauge-of { font-size: 12px; line-height: 16px; color: var(--secondary-text-color); margin-top: 2px; text-align: center; }
+  .cycg { transform-box: view-box; transform-origin: 60px 60px; }
+  .cyc { fill: none; stroke-width: 3; stroke-linecap: round; stroke: var(--primary-color); transition: stroke-dasharray 1s linear, stroke 0.3s; }
+  #card-network[data-phase="scan"] .cycg { animation: spin 1.1s linear infinite; }
+  #card-network[data-phase="scan"] .cyc, #card-network[data-phase="deep"] .cyc, #card-network[data-phase="stop"] .cyc { transition: none; }
+  #card-network[data-phase="deep"] .cyc { animation: deep-blink 1.1s ease-in-out infinite; }
+  #card-network[data-phase="pause"] .cyc { stroke: var(--warning-color); }
+  #card-network[data-phase="stop"] .cyc { stroke: var(--error-color); }
+
+  /* "+N" new devices: the look of the deep search badge, in blue, with a slow ping. */
+  .newdot {
+    position: absolute; top: 12px; right: 12px; z-index: 2; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+    background: var(--new); color: #06222d; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; box-shadow: 0 0 0 2px var(--card-background-color);
+  }
+  .newdot[hidden] { display: none; }
+  .newdot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--new); animation: ping 2.6s ease-out infinite; pointer-events: none; }
+  .newdot:hover { filter: brightness(1.1); }
+
+  /* 3. Split button centered under the circle: compatto, 34px */
+  .gauge-side { flex: none; display: flex; justify-content: center; width: 100%; margin-top: auto; }
+  .split { position: relative; display: inline-flex; }
+  .split .btn { height: 34px; padding: 2px 10px 0; white-space: nowrap; }      /* size, font and radius: the common .btn (11-components.css) */
+  .split #btn-scan { flex: none; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .split .split-more { min-width: 0; padding: 2px 7px 0; margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+  /* Tile rotativo a destra del cerchio: 3 volte piu' alto (~178px), card verticale in puro stile HA */
+  .tile-col { flex: 1 1 0; min-width: 0; display: flex; }
+  .nettile {
+    width: 100%; min-height: 178px; height: 100%; display: flex; flex-direction: column;
+    justify-content: space-between; overflow: hidden; text-align: left;
+    /* TRIAL (18/10): the rotating tile with no background and no border (the border stays transparent so nothing moves). Back: background var(--field), border-color var(--divider-color). */
+    position: relative; border-radius: var(--r-xl); background: transparent; color: inherit;
+    transition: background-color 0.15s, border-color 0.15s; box-sizing: border-box;
+    border: 1px solid transparent;
+  }
+  /* No press feedback (no ripple, no tap highlight, no text selection): it looks like something that turns by itself and changes when pressed. */
+  .nettile { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+  .nettile:focus:not(:focus-visible) { outline: none; }
+  .nettile[hidden] { display: none; }
+  /* One box model for every tile of the card: the rotating one and the four of the health screen (42-health.css) keep the same distances from the edge. --px is the side padding: the dots end where the graphics end (changed in the narrow media query). */
+  .nettile, .hs-tile { --px: 8px; padding: 12px var(--px) 8px; box-sizing: border-box; }
+  /* the dots start at the same height as the icon of the title (the tile padding, 12) and end where the graphics end (8 px): without the tile background nothing else shows where they belong */
+  /* Two fixed segments whatever the number of tiles: a bar that fills while the tile is shown (the time to the next one) and a dot that takes the colour of a tile that asks for attention */
+  .t-dots { position: absolute; top: 12px; right: var(--px, 8px); display: flex; flex-direction: row; align-items: center; gap: 5px; z-index: 2; }
+  .t-dots i { display: block; background: color-mix(in srgb, var(--primary-text-color) 25%, transparent); transition: background-color 0.2s, width 0.2s, height 0.2s; }
+  .t-dots i.bar { position: relative; overflow: hidden; width: 14px; height: 4px; border-radius: 2px; }
+  .t-dots i.bar::after { content: ""; position: absolute; inset: 0; background: var(--primary-color); transform: scaleX(0); transform-origin: left; }
+  .t-dots i.bar.run::after { animation: nt-fill var(--ms, 4200ms) linear forwards; }
+  .t-dots i.dot { width: 4px; height: 4px; border-radius: 50%; }
+  .t-dots i.dot.alert { width: 6px; height: 6px; background: var(--ac); }
+  @keyframes nt-fill { to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .t-dots i.bar.run::after { animation: none; transform: scaleX(1); } }
+
+  .t-body { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: space-between; transition: opacity 0.16s ease, transform 0.16s ease; }
+  .t-body.out { opacity: 0; transform: translateY(-4px); }
+  .t-body.pre { opacity: 0; transform: translateY(5px); transition: none; }
+
+  .t-card { height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
+  .t-head { display: flex; align-items: center; gap: 8px; padding-right: 32px; min-width: 0; }
+  .t-ic {
+    width: 24px; height: 24px; border-radius: var(--r-md); display: grid; place-items: center; flex: none;
+    background: color-mix(in srgb, var(--c, var(--primary-color)) 16%, transparent);
+    color: var(--c, var(--primary-color));
+  }
+  .t-ic .mdi { width: 15px; height: 15px; }
+  .t-l {
+    overflow: visible; text-overflow: clip; white-space: nowrap;
+    font-size: var(--fs-xs); line-height: 14px; letter-spacing: 0.03em; text-transform: uppercase;
+    color: var(--secondary-text-color); font-weight: var(--fw-m);
+  }
+  /* The carousel's tiles (1.0.1): the name on a row of its own under the icon and the dots, as wide as the tile; the icon and the name at the
+     edge of the boxes; the foot keeps its height whether it holds a legend with its bar or a button, so every tile has its places in the same spot. */
+  .nettile .t-name {
+    margin-top: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: var(--fs-xs); line-height: 14px; letter-spacing: 0.03em; text-transform: uppercase;
+    color: var(--secondary-text-color); font-weight: var(--fw-m);
+  }
+  .nettile .t-foot { min-height: 28px; justify-content: flex-end; }
+  .nettile .stat-box-val { overflow: hidden; text-overflow: ellipsis; }
+
+  .t-mid { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; margin: 4px 0; }
+  .t-v {
+    display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; padding: 0 8px;
+    font-size: var(--fs-xl); line-height: 24px; font-weight: var(--fw-m); font-variant-numeric: tabular-nums;
+  }
+  .t-v .unit { font-size: var(--fs-s); font-weight: 400; color: var(--secondary-text-color); }
+  .t-v .badge-pct {
+    font-size: var(--fs-s); font-weight: var(--fw-m); padding: 1px 6px; border-radius: var(--ha-border-radius-pill);
+    background: color-mix(in srgb, var(--c, var(--primary-color)) 18%, transparent);
+    color: var(--c, var(--primary-color));
+  }
+  .t-sub {
+    font-size: var(--fs-s); line-height: 16px; color: var(--secondary-text-color);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .c-ok { color: var(--success-color); }
+  .c-wait { color: var(--warning-color); font-weight: 500; }
+
+  .t-foot { flex: none; width: 100%; display: flex; flex-direction: column; gap: 4px; }
+  .sp-svg { width: 100%; height: 32px; display: block; overflow: visible; }
+  
+  .pbar { height: 5px; width: 100%; border-radius: var(--r-sm); background: color-mix(in srgb, var(--primary-text-color) 10%, transparent); overflow: hidden; display: flex; }
+  .pbar i { height: 100%; border-radius: var(--r-sm); background: var(--primary-color); }
+  .pbar i.amber { background: var(--warning-color); }
+  /* The texts of a tile (the values of the boxes, the IP, the legend of the bar) are all 8 px inside the box edges, as the text of the KPI boxes (.stat-box padding): left and right
+     texts line up from the top to the bottom of the tile; the bars and the boxes keep the full width. */
+  .bar-leg { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; font-size: var(--fs-xs); line-height: 14px; color: var(--secondary-text-color); }
+  .bar-leg b { font-weight: var(--fw-m); color: var(--primary-text-color); }
+
+  /* KPI boxes of the tile middle (latency, MQTT). --sc tints the value (and, with .tinted, the box). */
+  .stat-grid-2 { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+  .stat-box { --sc: var(--primary-text-color); display: flex; flex-direction: row; justify-content: space-between; align-items: center; min-width: 0; padding: 4px 8px; border-radius: var(--r-md); background: color-mix(in srgb, var(--primary-text-color) 4%, transparent); }
+  .stat-box.tinted { background: color-mix(in srgb, var(--sc) 12%, transparent); }
+  .stat-box.tinted .stat-box-lbl { color: var(--sc); }
+  .stat-box-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); font-weight: var(--fw-m); letter-spacing: 0.03em; text-transform: uppercase; color: var(--secondary-text-color); }
+  .stat-box-val { color: var(--sc); font-size: var(--fs-s); line-height: 16px; font-weight: var(--fw-m); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stat-box-val .unit { font-size: var(--fs-xs); font-weight: 400; color: var(--secondary-text-color); margin-left: 2px; }
+
+  /* Recognised devices: three bars of the same size, evenly spaced (--bc is the colour of the row). */
+  .t-bars { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px; }
+  .bar-row { --bc: var(--primary-color); display: flex; flex-direction: column; gap: 3px; }
+  .bar-row .bar-leg { font-size: var(--fs-s); }
+  .bar-row .bar-leg b { color: var(--bc); }
+  .bar-row .pbar i { background: var(--bc); }
+
+  /* Gateway: monospace address, then the subnet, then the state of the network. */
+  .t-n.mono { font-size: var(--fs-l); font-weight: var(--fw-m); letter-spacing: -0.02em; white-space: nowrap; }
+  .t-n.gw-off { color: var(--error-color); }
+  .gw-net { display: flex; flex-direction: column; gap: 1px; padding: 0 8px; }
+  .gw-sub { font-size: var(--fs-s); line-height: 16px; font-weight: var(--fw-m); color: var(--c); }
+  .gw-state { font-size: var(--fs-s); line-height: 16px; color: var(--secondary-text-color); }
+
+  .sd { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; }
+  .sd.ok { background: var(--success-color); }
+  .sd.err { background: var(--error-color); }
+
+  /* Latency chips */
+  .mm {
+    --c: var(--success-color); flex: none; display: inline-flex; align-items: center; gap: 3px; height: 16px; padding: 0 5px; border-radius: 8px;
+    font-size: 10.5px; line-height: 16px; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent);
+  }
+  .mm.max { --c: var(--warning-color); }
+  .mm u { display: none; }
+  .mm::before { content: ""; width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; }
+  .mm.min::before { border-top: 4px solid currentColor; }
+  .mm.max::before { border-bottom: 4px solid currentColor; }
+  .sp-area { fill: color-mix(in srgb, var(--primary-color) 16%, transparent); }
+  .sp-line { fill: none; stroke: var(--primary-color); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .sp-min { fill: var(--success-color); }
+  .sp-max { fill: var(--warning-color); }
+  .sp-last { fill: var(--primary-color); stroke: var(--field); stroke-width: 1.2; }
+  .cb { fill: color-mix(in srgb, var(--primary-color) 35%, transparent); }
+  .cb.now { fill: var(--primary-color); }
+
+  /* Lens: recognised (accent) / being analysed (amber). */
+  .donut { width: 24px; height: 24px; flex: none; }
+  .dn-track { stroke: color-mix(in srgb, var(--secondary-text-color) 22%, transparent); }
+  .dn-ok { stroke: var(--primary-color); }
+  .dn-wait { stroke: var(--warning-color); }
+
+  /* Gateway: router and subnet occupancy. */
+  .gw-ic { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 16%, transparent); }
+  .gw-ic .mdi { width: 18px; height: 18px; }
+  .gw-bar { width: 46px; display: flex; flex-direction: column; gap: 3px; }
+  .gw-bar .pbar { width: 100%; }
+  .gw-t { font-size: 10.5px; line-height: 13px; white-space: nowrap; color: var(--secondary-text-color); }
+  .gw-t b { font-weight: 600; color: var(--primary-text-color); }
+  .gw-t .gw-f { display: none; }
+
+  /* The four filters. */
+  .badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .badge {
+    /* The same size as the "Search the network" button (.split .btn): 34 px, 12.5 px, weight 500, pill. */
+    position: relative; height: 34px; padding: 2px 4px 0; display: flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--divider-color); border-radius: 17px;
+    background: transparent; color: var(--primary-text-color); font-size: 12.5px; font-weight: 500; line-height: 1; letter-spacing: 0.0178em; white-space: nowrap; transition: background-color 0.15s, border-color 0.15s;
+  }
+  .badge em { font-style: normal; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--secondary-text-color); }
+
+  /* Brands (bar and legend; vivid colours shared with the circle). The bar is always visible; the legend opens on hover (mouse) or on tap (.expanded). */
+  .brands { margin-top: 0; cursor: pointer; }
+  .brands-title { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--secondary-text-color); margin-bottom: 8px; }
+  .brand-bar { display: flex; gap: 2px; height: 8px; margin-bottom: 0; border-radius: 4px; overflow: hidden; transition: height 0.15s ease, filter 0.15s ease; }
+  .brand-bar i { display: block; min-width: 4px; border-radius: 2px; transition: flex-grow 0.5s; }
+  .brands-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 14px;
+    max-height: 0; opacity: 0; overflow: hidden; pointer-events: none;
+    transition: max-height 0.26s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, margin-top 0.2s ease;
+  }
+  .brands.expanded .brand-bar { height: 10px; filter: brightness(1.08); }
+  .brands.expanded .brands-list { max-height: 220px; opacity: 1; margin-top: 12px; pointer-events: auto; }
+  @media (hover: hover) {
+    .brands:hover .brand-bar { height: 10px; filter: brightness(1.08); }
+    .brands:hover .brands-list { max-height: 220px; opacity: 1; margin-top: 12px; pointer-events: auto; }
+  }
+  .brands li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .b-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .b-n { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+  .c1 { --cc: var(--light-blue-color); }
+  .c2 { --cc: var(--orange-color); }
+  .c3 { --cc: var(--green-color); }
+  .c4 { --cc: var(--purple-color); }
+  .c5 { --cc: var(--pink-color); }
+  .c6 { --cc: var(--teal-color); }
+  .c7 { --cc: var(--amber-color); }
+  .c8 { --cc: var(--indigo-color); }
+  .c9 { --cc: var(--cyan-color, #00bcd4); }
+  .c-other { --cc: #78909c; }
+  .brand-bar .c1, .brand-bar .c2, .brand-bar .c3, .brand-bar .c4, .brand-bar .c5, .brand-bar .c6, .brand-bar .c7, .brand-bar .c8, .brand-bar .c-other,
+  .dot { background: var(--cc); }
+
+  /* Tools of the header and the card content: il menu non scompare mai */
+  .card-tools { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .card-tools .icon-btn { flex: 0 0 36px; width: 36px; height: 36px; }
+  .card-tools .menu-wrap { flex: 0 0 auto; display: inline-flex; }
+  #card-network .card-content { container-type: inline-size; display: flex; flex-direction: column; gap: 16px; }
+
+  /* Narrow card / wide card: the content answers to its own width (container), the header and the padding to the window */
+  @media (max-width: 440px) {
+    .net-logo { margin-right: 8px; }
+    .ch-title sup { margin-left: 3px; padding: 1px 4px; }
+    .card-tools .icon-btn { width: 32px; height: 32px; flex: 0 0 32px; }
+  }
+  @container (max-width: 400px) {
+    .hero-row { gap: 10px; }
+    .nettile, .hs-tile { --px: 14px; padding: 12px var(--px); }
+    .t-v { font-size: 18px; gap: 4px; }
+    .mm { padding: 0 4px; gap: 2px; }
+    .badge { gap: 4px; }
+  }
+  @media (min-width: 600px) {
+    #card-network .card-content { padding: 0 20px 20px; }
+  }
+
+  @media (pointer: coarse) {
+    /* Touch target of the badges on coarse pointers: 44 px of tappable height around the 34 px that is seen (nothing grows on the screen) */
+    .badge::after { content: ""; position: absolute; inset: -5px 0; }
+  }
+}
+
+@layer overrides {
+  /* Position of the card. It follows the page in the side column of the wide layout (sticky) and is in the flow when the cards are stacked (the host
+     says narrow: html.is-narrow, or the media query before it answers). It must be here: .ha-card (components) sets position: relative and wins over the
+     layout layer; with relative and top: 16px the card was moved 16 px down, which took away the space under it and added it above. */
+  /* What follows the page is the side column, so the network card and the log under it stay together while the page scrolls (wide layout;
+     when the cards are stacked .col-side is display: contents and nothing sticks). A column taller than the window scrolls inside itself. */
+  .col-side { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: none; }      /* it still scrolls (wheel, touch, keys), the bar is not drawn */
+  .col-side::-webkit-scrollbar { display: none; }
+  .col-side > * { flex-shrink: 0; }      /* the cards keep their height and the column scrolls: shrunk, the network card was cut short by the log that opened under it */
+  #card-network { position: relative; z-index: 10; }
+  html.is-narrow #card-network { position: static; }
+  @media (max-width: 870px) { html:not([data-narrow-host]) #card-network { position: static; } }
+
+  /* The pause menu: narrow (its width is set by the script, see pause-place.js) and all centred: the title, the row of choices and the line under them. */
+  #pause-menu { text-align: center; }
+  #pause-menu .menu-label { padding: 0 2px 10px; letter-spacing: 0.04em; }
+  #pause-menu .menu-pills { justify-content: center; }
+  #pause-menu .pill { min-height: 34px; font-size: 13px; }                                  /* the four choices are the same size (the full-width one was 40 px against 34) */
+  @media (pointer: coarse) { #pause-menu .pill { min-height: 40px; } }
+  #pause-menu .menu-hint { padding-top: 10px; text-align: center; }
+
+  /* Hover and pressed. The pressed badge must follow the hover one (same specificity: a pressed badge keeps its colour on hover). */
+  .badge:hover { background: var(--ha-hover); }
+  .badge.on, .badge[aria-pressed="true"] { background: color-mix(in srgb, var(--primary-color) 16%, transparent); border-color: var(--primary-color); color: var(--primary-color); }
+  .badge.on em { color: var(--primary-color); }
+  button.live:hover { background: var(--ha-hover); }
+
+  /* Network card title: one line, 24 px beside the 28 px logo */
+  #card-network .card-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow: visible; }
+  #card-network .card-header .ch-title { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: 0; }
+  #card-network #net-title { position: relative; top: -1px; white-space: nowrap; }       /* optical centre of the letters = centre of the logo */
+  @media (max-width: 440px) { #card-network .card-header { padding: 10px 12px; } #card-network .card-header .ch-title { font-size: 20px; } }
+  @media (min-width: 600px) { #card-network .card-header { padding: 16px 20px; } }
+
+  /* Search methods dialog (#flows). .fl-row/.fl-text/.fl-sw are also used by the deep search confirm in More info. */
+  #flows .mi-sub { white-space: normal; }
+  .fl-body { overflow: auto; padding: 0 24px 8px; }
+  .fl-row { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 6px 0; cursor: pointer; }
+  .fl-row.locked { cursor: default; }
+  .fl-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .fl-text b { font-size: 14px; font-weight: 500; }
+  .fl-text span { font-size: 12px; color: var(--secondary-text-color); }
+  .fl-sw { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 36px; height: 14px; border-radius: 7px; margin: 0 2px;
+    background: color-mix(in srgb, var(--secondary-text-color) 45%, transparent); cursor: inherit; transition: background-color 0.15s; }
+  .fl-sw::after { content: ""; position: absolute; top: -3px; left: -2px; width: 20px; height: 20px; border-radius: 50%; background: var(--card-background-color);
+    border: 1px solid var(--divider-color); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); transition: transform 0.15s, background-color 0.15s; }
+  .fl-sw:checked { background: color-mix(in srgb, var(--primary-color) 55%, transparent); }
+  .fl-sw:checked::after { transform: translateX(18px); background: var(--primary-color); border-color: var(--primary-color); }
+  .fl-sw:disabled { opacity: 0.5; }
+  .fl-sw:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 4px; }
+
+  /* Risk levels of the search methods: green non-invasive, orange invasive, red risky. */
+  .risk { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 12px; font-size: 12px; line-height: 18px;
+    border: 1px solid color-mix(in srgb, var(--rc) 40%, transparent); background: color-mix(in srgb, var(--rc) 12%, transparent); color: var(--rc); }
+  .risk i { width: 8px; height: 8px; border-radius: 50%; background: var(--rc); }
+  .r-easy { --rc: var(--success-color); }
+  .r-invasive { --rc: var(--warning-color); }
+  .r-risky { --rc: var(--error-color); }
+  .risk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--rc); vertical-align: 0; }
+
+  /* Search methods dialog: a fixed block on top (the three searches as tabs and the counters) and, under it, the only part that
+     scrolls: the functions of the chosen search in panels by risk, closed at the start. Sizes do not change while switching. */
+  #flows .mi-header, #flows .card-actions { flex: none; }
+  .fl-top { flex: none; padding: 8px 24px 12px; overflow-y: hidden; scrollbar-gutter: stable; background: var(--card-background-color);
+    border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  .fl-top.scrolled { border-bottom-color: var(--divider-color); }
+  .fl-tabs { display: flex; gap: 6px; }
+  .fl-tabs .pill { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 10px;
+    font-size: 14px; line-height: 18px; white-space: nowrap; border: 1px solid var(--divider-color); background: transparent; border-radius: 999px;
+    color: var(--primary-text-color); font-family: inherit; cursor: pointer; }
+  .fl-tabs .pill:hover { background: var(--ha-hover); }
+  .fl-tabs .pill[aria-selected="true"] { background: var(--primary-color); border-color: var(--primary-color); color: #fff; cursor: default; }
+  .fl-tabs .fl-short { display: none; }
+  #flows .fl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; padding: 0 24px 8px; }
+  @media (min-width: 601px) { #flows[open] { height: min(640px, 86vh); } }
+  .fl-chips { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+  .fl-chips .risk { flex: none; width: min(112px, calc((100% - 16px) / 3)); box-sizing: border-box; justify-content: center; white-space: nowrap;
+    overflow: hidden; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+  .fl-chips .risk.zero { --rc: var(--secondary-text-color); opacity: 0.7; }
+  .fl-grp { margin-top: 8px; border-radius: 12px; border: 1px solid var(--divider-color); border-left: 4px solid var(--rc); overflow: hidden; }
+  .fl-grp.r-invasive { background: color-mix(in srgb, var(--rc) 5%, transparent); }
+  .fl-grp.r-risky { background: color-mix(in srgb, var(--rc) 8%, transparent); }
+  .fl-grp-h { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 8px 8px 8px 14px; border: 0; background: transparent;
+    color: var(--primary-text-color); font: inherit; text-align: left; cursor: pointer; }
+  .fl-grp-h:hover { background: var(--ha-hover); }
+  .fl-grp-h:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; }
+  .fl-grp-h .risk-dot { margin: 0; flex: none; }
+  .fl-gt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .fl-gt b { font-size: 15px; font-weight: 500; color: var(--rc); }
+  .fl-gt span { font-size: 12px; color: var(--secondary-text-color); }
+  .fl-grp-h em { min-width: 4.2ch; text-align: right; font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--secondary-text-color); }
+  .fl-grp-h svg { flex: none; width: 24px; height: 24px; fill: currentColor; transition: transform 0.15s; }
+  .fl-grp-h[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .fl-grp-b[hidden] { display: none; }
+  .fl-grp .fl-row { padding: 6px 14px; min-height: 52px; border-top: 1px solid color-mix(in srgb, var(--divider-color) 70%, transparent); }
+  .fl-req { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--secondary-text-color); }
+  .fl-req svg { width: 12px; height: 12px; fill: currentColor; }
+  @media (max-width: 600px) {
+    .fl-top { padding: 8px 16px 12px; }
+    #flows .fl-body { padding: 0 16px 8px; }
+    .fl-tabs .fl-long { display: none; }
+    .fl-tabs .fl-short { display: inline; }
+  }
+
+  /* Ignored devices (.ig-host: a section of the panel of a network, or the box «In every network» under the list): rows of 60 px with the three dots, the + above them. */
+  .ig-host .mi-sub { font-size: 14px; }
+  .ig-host .ig-add-btn { flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
+  .ig-host .ig-add-btn:hover { background: color-mix(in srgb, var(--primary-color) 24%, transparent); }
+  .ig-host .ig-add-btn .mdi { width: 24px; height: 24px; }
+  .ig-host .ig-add-btn[aria-expanded="true"] { background: var(--primary-color); color: #fff; }
+
+  /* ---- the list area: inside the page, it grows with its rows (the page scrolls) */
+  .ig-host .ig-inner { display: flex; flex-direction: column; }
+  .ig-host .ig-list { flex: none; }
+
+  /* ---- rows: always 60 px, two lines max */
+  .ig-host .ig-item { overflow: hidden; transition: height 0.2s ease, opacity 0.2s ease; }
+  .ig-host .ig-item.out { height: 0 !important; opacity: 0; }
+  .ig-host .nd-row { flex-wrap: nowrap; height: 60px; min-height: 60px; box-sizing: border-box; gap: 12px; padding: 0 0 0 8px; border-radius: 12px; }
+  .ig-host .nd-row.fresh { animation: fresh 1.4s ease-out; }
+  .ig-host .nd-text { flex: 1 1 0; min-width: 0; }
+  .ig-host .nd-name { line-height: 20px; }
+  .ig-host .nd-sub { display: flex; align-items: center; gap: 6px; line-height: 18px; min-width: 0; }
+  .ig-host .nd-sub .ids { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ig-host .nd-sub .org { flex: none; display: inline-flex; align-items: center; gap: 3px; opacity: 0.85; }
+  .ig-host .nd-sub .org .mdi { width: 14px; height: 14px; }
+  .ig-host .nd-sub .org b { font-weight: 400; }
+  .ig-host .nd-actions { flex: none; display: flex; align-items: center; gap: 0; margin-left: 0; white-space: nowrap; }
+  .ig-host .nd-actions .icon-btn { width: 40px; height: 40px; }
+  .ig-host .nd-actions .icon-btn .mdi { width: 22px; height: 22px; }
+  .ig-host .nd-ic { width: 32px; height: 32px; flex: none; color: var(--secondary-text-color); background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent); }
+
+  /* ---- "Forget": the menu item itself becomes Undo; a colour slides across it in 5 s (the countdown). At the end the menu closes and the row folds away. */
+  #netview .ig-menu .menu-item { position: relative; overflow: hidden; }
+  #netview .ig-menu .menu-item.counting, #netview .ig-menu .menu-item.danger.counting { color: var(--primary-color); }
+  #netview .ig-menu .menu-item .fill { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: color-mix(in srgb, var(--primary-color) 24%, transparent);
+    transform: translateX(-100%); animation: ig-fill 5s linear forwards; }
+  #netview .ig-menu .menu-item.counting > span:not(.fill):not(.wave), #netview .ig-menu .menu-item.counting > .mdi { position: relative; z-index: 1; }
+  @keyframes ig-fill { to { transform: translateX(0); } }
+  #netview .ig-menu .menu-item[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { #netview .ig-menu .menu-item .fill { animation: none; transform: translateX(-50%); } }
+
+  /* ---- empty state, inside the same box */
+  .ig-host .ig-empty { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px 24px; animation: fade-in 0.25s ease-out; }
+  .ig-host .ig-empty.on { display: flex; }
+  .ig-host .ig-empty .empty-ic { color: var(--secondary-text-color); background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent); margin-bottom: 12px; }
+  .ig-host .ig-empty h3 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 500; color: var(--secondary-text-color); }
+
+  /* ---- add by hand: a panel that opens above the rows (it pushes them down) */
+  .ig-host .ig-addwrap { flex: none; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.2s ease; }
+  .ig-host .ig-addwrap.open { grid-template-rows: 1fr; }
+  .ig-host .ig-addwrap > div { overflow: hidden; min-height: 0; }
+  .ig-host .ig-addwrap:not(.open) > div { visibility: hidden; }
+  .ig-host .ig-add { margin: 4px 8px 8px; padding: 12px; border: 1px solid var(--divider-color); border-radius: var(--ha-card-border-radius); background: color-mix(in srgb, var(--primary-color) 5%, var(--card-background-color)); }
+  .ig-host .ig-kinds { display: flex; gap: 6px; margin-bottom: 10px; }
+  .ig-host .ig-kinds .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--divider-color);
+    background: transparent; color: var(--primary-text-color); font: inherit; font-size: 13px; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+  .ig-host .ig-kinds .pill:hover { background: var(--ha-hover); }
+  .ig-host .ig-kinds .pill[aria-pressed="true"] { background: var(--primary-color); border-color: var(--primary-color); color: #fff; cursor: default; }
+  .ig-host .ig-line { display: flex; gap: 8px; align-items: center; }
+  .ig-host .ig-field { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 0; border-radius: 22px; outline: none; font: inherit; font-size: 16px;
+    background: color-mix(in srgb, var(--primary-text-color) 8%, transparent); color: var(--primary-text-color); }
+  .ig-host .ig-field::placeholder { color: var(--secondary-text-color); }
+  .ig-host .ig-field:focus { box-shadow: 0 0 0 2px var(--focus-color); }
+  .ig-host .ig-field[aria-invalid="true"] { box-shadow: 0 0 0 2px var(--error-color); }
+  .ig-host .ig-err.hint { color: var(--secondary-text-color); }
+  .ig-host .ig-err { min-height: 18px; margin-top: 6px; padding-left: 16px; font-size: 12px; line-height: 18px; color: var(--error-color); }
+
+  /* ---- footer: fixed height, label of the button never changes its width */
+  .ig-host .mi-actions { flex: none; flex-wrap: nowrap; align-items: center; justify-content: space-between; min-height: 56px; box-sizing: border-box; padding: 8px; }
+  .ig-host .ig-all { position: relative; overflow: hidden; min-width: 156px; white-space: nowrap; }
+  .ig-host .ig-all[hidden] { display: inline-flex; visibility: hidden; }
+  .ig-host .ig-all.danger { color: var(--error-color); }
+  .ig-host .ig-all .fill { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: color-mix(in srgb, var(--primary-color) 24%, transparent); transform: translateX(-100%); animation: ig-fill 5s linear forwards; }
+  .ig-host .ig-all.counting, .ig-host .ig-all.danger.counting { color: var(--primary-color); }
+  .ig-host .ig-all.counting > span:not(.fill):not(.wave), .ig-host .ig-all.counting > .mdi { position: relative; z-index: 1; }
+  .ig-host .ig-all[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .ig-host .ig-all .fill { animation: none; transform: translateX(-50%); } }
+
+  /* ---- popup menu: the app's .menu, one entry */
+  .ig-host .menu.ig-menu { width: 200px; padding: 4px 0; z-index: 40; }
+  #netview .ig-menu .menu-item { min-height: 48px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  #netview .ig-menu .menu-item .mdi { width: 20px; height: 20px; }
+  #netview .ig-menu .menu-item.danger { color: var(--error-color); }
+  #netview .ig-menu .menu-item:focus-visible { outline-offset: -2px; background: var(--ha-hover); }
+
+  /* the snackbar lives inside the modal so that "Annulla" stays clickable */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 480px) {
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ig-host .ig-item, .ig-host .ig-addwrap { transition: none; }
+  }
+}
+
+/* Network card title: no text selection or tap highlight (long press). Unlayered, as it was. */
+#card-network .card-header .ch-title { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+
+  /* "Exposed N" of the MQTT tile is a filter: it says it can be tapped, and when it is on */
+  .bar-leg.t-filter { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .bar-leg.t-filter.on { color: var(--primary-color); font-weight: 600; text-decoration: none; }

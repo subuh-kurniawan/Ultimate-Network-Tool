@@ -1,0 +1,222 @@
+/* Device tiles: groups, tiles, compact rows, empty state with the scan button, list view, brand logos. */
+
+@layer components {
+  /* Groups by type (heading card) */
+  .group { margin-bottom: 24px; }
+  /* Narrow layout (the cards are stacked, 16 px apart): the last group is 24 px from the log card under it (8 + the gap), not 40. */
+  html.is-narrow .col-main .group:last-child { margin-bottom: 8px; }
+  @media (max-width: 870px) { html:not([data-narrow-host]) .col-main .group:last-child { margin-bottom: 8px; } }
+  .heading { display: flex; align-items: center; gap: 8px; padding: 4px; margin: -4px -4px 6px; color: var(--secondary-text-color); min-width: 0; }      /* the hover background is symmetric around the text; the 4 px of padding are taken back by the margin */
+  .hd-ic { display: flex; }
+  .hd-ic .mdi { width: 20px; height: 20px; }
+  .hd-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary-text-color); }
+  .hd-count {
+    flex: none;
+    font-size: 12px; font-weight: 500; line-height: 18px; padding: 0 8px; border-radius: 9px;
+    background: color-mix(in srgb, var(--secondary-text-color) 16%, transparent);
+  }
+  .hd-sub { flex: none; white-space: nowrap; margin-left: auto; font-size: 12px; }
+  /* Folding: the heading is the button (a chevron at the end, nothing else added); a closed group keeps just its heading. */
+  .heading { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 8px; }
+  .heading:hover { background: var(--ha-hover); }
+  .heading:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+  .hd-chev { display: flex; flex: none; color: var(--secondary-text-color); transition: transform 0.15s; }
+  .hd-chev .mdi { width: 20px; height: 20px; }
+  .hd-sub:empty { display: none; }
+  .hd-chev { margin-left: auto; }
+  .hd-sub:not(:empty) + .hd-chev { margin-left: 0; }
+  .group.is-closed .hd-chev { transform: rotate(-90deg); }
+  .group.is-closed .heading { margin-bottom: 0; }
+  .group.is-closed { margin-bottom: 8px; }
+  .tiles[hidden] { display: none; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+  /* Tile card */
+  .tile {
+    --c: var(--state-icon-color);
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "ic body" "bar bar";
+    column-gap: 12px; row-gap: 12px; padding: 12px; cursor: pointer; outline: none;
+    background: var(--card-background-color); border: 1px solid var(--divider-color); border-radius: var(--ha-card-border-radius);
+    box-shadow: var(--ha-card-box-shadow);
+    transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s, transform 0.12s;
+    animation: tile-in 0.3s ease-out backwards;
+  }
+  .tile:hover { background: color-mix(in srgb, var(--card-background-color) 94%, var(--primary-text-color)); }
+  .tile:focus-visible { box-shadow: 0 0 0 2px var(--primary-color); }
+  .tile:active { transform: scale(0.99); }
+  .tile.online { --c: var(--primary-color); }
+  /* Icon colour by device type (like HA tiles, where each domain has its colour); offline stays disabled grey. */
+  .tile.online[data-type="router"], .crow.online[data-type="router"] { --c: #29b6f6; }
+  .tile.online[data-type="server"], .crow.online[data-type="server"] { --c: #7e57c2; }
+  .tile.online[data-type="pc"], .crow.online[data-type="pc"] { --c: #5c6bc0; }
+  .tile.online[data-type="phone"], .crow.online[data-type="phone"] { --c: #ff7043; }
+  .tile.online[data-type="audio"], .crow.online[data-type="audio"] { --c: #26a69a; }
+  .tile.online[data-type="iot"], .crow.online[data-type="iot"] { --c: #66bb6a; }
+  .tile.online[data-type="printer"], .crow.online[data-type="printer"] { --c: #8d6e63; }
+  .tile.online[data-type="media"], .crow.online[data-type="media"] { --c: #ec407a; }
+  .tile.online[data-type="generic"], .crow.online[data-type="generic"] { --c: #78909c; }
+  .tile-icon {
+    grid-area: ic; position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); transition: background-color 0.3s, color 0.3s;
+  }
+  .tile.offline .tile-icon { color: var(--disabled-text-color); background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent); }
+  .ic { display: grid; place-items: center; }
+  .ring { display: none; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--warning-color); }
+  .tile.scanning .ring { display: block; animation: spin 1s linear infinite; }
+  .tile-icon.flash-on { animation: flash-on 0.9s ease-out; }
+  .tile-icon.flash-off { animation: flash-off 0.9s ease-out; }
+  /* A device flagged for the report: small flag on the corner of its icon. */
+  .tile-flag { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--primary-color); color: var(--text-primary-color, #fff); box-shadow: 0 0 0 2px var(--card-background-color); }
+  .tile-flag .mdi { width: 12px; height: 12px; }
+  /* A device watched by the Sentinel ("Monitor"): small bell on the bottom left corner of its icon, the same look as the flag. */
+  .tile-watch { position: absolute; left: -5px; bottom: -5px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--primary-color); color: var(--text-primary-color, #fff); box-shadow: 0 0 0 2px var(--card-background-color); }
+  .tile-watch .mdi { width: 12px; height: 12px; }
+  /* A device shared with Home Assistant: the sign of Home Assistant on the top left corner of its icon. */
+  .tile-ha { position: absolute; left: -5px; top: -5px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: #18bcf2; color: #fff; box-shadow: 0 0 0 2px var(--card-background-color); }
+  .tile-ha[hidden] { display: none; }
+  .tile-ha .mdi { width: 12px; height: 12px; }
+  /* Signs of the state on the corners of the icon (analysis/badges.py): one per corner, two at most; always a shape beside the colour. */
+  .tile-mark { position: absolute; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--card-background-color); box-shadow: 0 0 0 2px var(--card-background-color); }
+  .tile-mark.tr { right: -5px; top: -5px; }
+  .tile-mark.br { right: -5px; bottom: -5px; }
+  /* The flag of the report keeps the bottom right corner, as it always had: a card that is flagged and settling shows the clock on the bottom left. */
+  .tile.flagged .tile-mark.br { right: auto; left: -5px; }
+  /* The marks of the user (Home Assistant top left, the bell bottom left, the flag bottom right) never move: flagged and watched, the
+     sign of the bottom corner (new, settling) is told only in the card. */
+  .tile.flagged.watched .tile-mark.br { display: none; }
+  .tile-mark.analysing { background: var(--warning-color); }
+  .tile-mark.settling { background: var(--secondary-text-color); }
+  .tile-mark.unresolved { background: var(--primary-text-color); }
+  .tile-mark .mdi { width: 12px; height: 12px; }
+  /* Right padding: room for the open button (34px), and for the wake button too when it is shown (68px). */
+  .tile-body { grid-area: body; display: flex; flex-direction: column; min-width: 0; padding-right: 34px; }
+  .tile:has(.tile-wake:not([hidden])) .tile-body { padding-right: 68px; }
+  .tile-name { font-size: 14px; line-height: 20px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile-ip { font-size: 12px; line-height: 16px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tile-state { font-size: 12px; line-height: 16px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile.online .tile-state { color: var(--success-text-color); }
+  .tile-sub { font-size: 12px; line-height: 16px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Left of the open button (.tile-open, overrides layer). */
+  .tile-wake { position: absolute; top: 2px; right: 36px; }
+  /* 24 h bar: thin, segmented, empty when there is no data */
+  .hbar { grid-area: bar; position: relative; height: 4px; border-radius: 2px; overflow: hidden; display: block; background: transparent; }
+  .hbar.nodata { visibility: hidden; }
+  .hbar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; box-shadow: 0 0 0 0.5px var(--card-background-color); }
+  .hbar i.on { background: var(--success-color); opacity: 0.65; }
+  .hbar i.off { background: var(--error-color); }
+
+  /* Compact-mode list */
+  .compact-list .crows { padding: 0 8px 8px; }
+  .crow {
+    --c: var(--state-icon-color);
+    display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 8px; border-radius: 8px; cursor: pointer; outline: none;
+  }
+  .crow:hover { background: var(--ha-hover); }
+  .crow.online { --c: var(--primary-color); }
+  .crow .tile-icon { flex: none; width: 36px; height: 36px; }
+  .crow.offline .tile-icon { color: var(--disabled-text-color); background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent); }
+  .crow.online .tile-state { color: var(--success-text-color); }
+  .crow-body { display: flex; flex-direction: column; min-width: 0; }
+  .crow-empty { padding: 16px 8px; color: var(--secondary-text-color); }
+  .crow-more {
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+    border-top: 1px solid var(--divider-color); color: var(--primary-color); text-decoration: none; font-weight: 500;
+  }
+  .crow-more .mdi { width: 18px; height: 18px; }
+
+  /* Empty states */
+  .empty-state { padding: 40px 24px; text-align: center; }
+  .empty-ic {
+    width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center;
+    color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+  }
+  .empty-ic .mdi { width: 36px; height: 36px; }
+  .empty-ic.err { color: var(--error-color); background: color-mix(in srgb, var(--error-color) 14%, transparent); }
+  /* Scan button of the empty state: the circle with the magnifier above the title. It blinks while scanning (nd-blink, 10-base). */
+  button.empty-ic.scan { border: none; cursor: pointer; font: inherit; transition: transform 0.15s, background-color 0.2s; }
+  button.empty-ic.scan:disabled { cursor: default; }
+  button.empty-ic.scan.busy { animation: nd-blink 0.9s ease-in-out infinite; }
+  .empty-state h3 { font-size: 20px; line-height: 28px; font-weight: 500; }
+  .empty-state p { max-width: 420px; margin: 8px auto 0; color: var(--secondary-text-color); }
+}
+
+@layer overrides {
+  /* Scan button: hover and press. */
+  button.empty-ic.scan:hover:not(:disabled) { transform: scale(1.05); background: color-mix(in srgb, var(--primary-color) 22%, transparent); }
+  button.empty-ic.scan:active:not(:disabled) { transform: scale(0.97); }
+  @media (prefers-reduced-motion: reduce) {
+    button.empty-ic.scan.busy { animation: none; }
+  }
+
+  /* Focus ring of tiles and compact rows. */
+  .tile:focus-visible, .crow:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; box-shadow: none; }
+
+  /* Connect button in every tile (top right); grey when offline. In this layer so its colour beats .icon-btn:hover (components). */
+  .tile-open { position: absolute; top: 2px; right: 2px; color: var(--primary-color); }
+  .tile-open.off { color: var(--disabled-text-color); cursor: default; }
+  .tile-open.off:hover { background: transparent; }
+
+  /* List view (menu > View > List): each group is a card like the HA entities card, one row per device. Same elements as the
+     tiles, in columns: icon | name | IP | status and ms | role and brand | last 24 h | actions. In this layer, because it must beat
+     .tile-open and the focus ring above. */
+  html[data-view="list"] .tiles {
+    display: block; background: var(--card-background-color); border: 1px solid var(--divider-color);
+    border-radius: var(--ha-card-border-radius); overflow: hidden;
+  }
+  html[data-view="list"] .tile {
+    grid-template-columns: 36px minmax(0, 2fr) minmax(112px, 1fr) minmax(0, 1.3fr) minmax(0, 1.7fr) 72px 40px 40px;
+    grid-template-areas: none; align-items: center; column-gap: 16px; row-gap: 0;
+    min-height: 56px; padding: 6px 8px 6px 16px; border: 0; border-radius: 0; box-shadow: none; animation: none;
+  }
+  html[data-view="list"] .tile + .tile { border-top: 1px solid var(--divider-color); }
+  html[data-view="list"] .tile:active { transform: none; }
+  html[data-view="list"] .tile:focus-visible { outline-offset: -2px; }
+  html[data-view="list"] .tile-body { display: contents; }
+  html[data-view="list"] .tile > *, html[data-view="list"] .tile-body > * { grid-row: 1; }
+  html[data-view="list"] .tile-icon { grid-area: auto; grid-column: 1; width: 36px; height: 36px; }
+  html[data-view="list"] .tile-name { grid-column: 2; }
+  html[data-view="list"] .tile-ip { grid-column: 3; }
+  html[data-view="list"] .tile-state { grid-column: 4; }
+  html[data-view="list"] .tile-sub { grid-column: 5; }
+  /* A hidden role line (display: none from the reset) still counts as hidden. */
+  html[data-view="list"] .tile-sub[hidden] { visibility: hidden; }
+  html[data-view="list"] .hbar { grid-area: auto; grid-column: 6; }
+  html[data-view="list"] .tile-wake { position: static; grid-column: 7; }
+  html[data-view="list"] .tile-open { position: static; grid-column: 8; }
+  @media (max-width: 700px) {
+    /* Narrow screens: icon | name with the IP below | status | open */
+    html[data-view="list"] .tile { grid-template-columns: 36px minmax(0, 1fr) auto 40px; padding: 8px 4px 8px 12px; column-gap: 12px; }
+    html[data-view="list"] .tile-icon { grid-row: 1 / span 2; }
+    html[data-view="list"] .tile-ip { grid-column: 2; grid-row: 2; }
+    html[data-view="list"] .tile-state { grid-column: 3; grid-row: 1 / span 2; text-align: right; }
+    html[data-view="list"] .tile-sub, html[data-view="list"] .hbar { display: none; }
+    /* Every row the same height; the open button spans both lines and is centred. With a wake button the two stack, as before. */
+    html[data-view="list"] .tile { min-height: 64px; align-content: center; }
+    html[data-view="list"] .tile-open { grid-column: 4; grid-row: 1 / span 2; align-self: center; }
+    html[data-view="list"] .tile:has(.tile-wake:not([hidden])) .tile-open { grid-row: 1; align-self: end; }
+    html[data-view="list"] .tile-wake { grid-column: 4; grid-row: 2; align-self: start; }
+  }
+
+  /* Brand logos. Cards: a big faint logo on the right, cut by the edge and fading to the left. List and compact rows: the logo
+     replaces the icon in the circle, tinted with the brand colour. No logo, nothing shown. */
+  .brand-big { position: absolute; right: -36px; top: 50%; transform: translateY(-50%); width: 170px; height: 170px; opacity: 0.14;
+    pointer-events: none; color: var(--primary-text-color);
+    -webkit-mask-image: linear-gradient(to left, #000 40%, transparent 100%); mask-image: linear-gradient(to left, #000 40%, transparent 100%); }
+  .brand-big i { display: block; width: 100%; height: 100%; background: currentColor;
+    -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+  [data-view="list"] .brand-big { display: none; }
+  .crow .tile-icon.has-logo, [data-view="list"] .tile .tile-icon.has-logo { background: color-mix(in srgb, var(--bc) 22%, transparent); color: var(--bc); }
+  .crow.offline .tile-icon.has-logo, [data-view="list"] .tile.offline .tile-icon.has-logo {
+    background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent); color: var(--disabled-text-color);
+  }
+  [data-view="list"] .tile .tile-icon.has-logo .ic svg { display: none; }
+  .crow .tile-icon.has-logo .ic, [data-view="list"] .tile .tile-icon.has-logo .ic { display: block; width: 22px; height: 22px; background: currentColor;
+    -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+
+  /* Debug mode: the battery line of a tile is orange (HA warning colour); !important beats its inline opacity. */
+  html[data-debug] .tile-batt { color: var(--warning-text-color); opacity: 1 !important; }
+}

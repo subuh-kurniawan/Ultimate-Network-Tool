@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.deploy-tmp/
+
+# Runtime data and local copies: not part of the code
+config/
+backups/
+archive/
+vedetta/app/static/models/
+node_modules/
+
+# Worktrees of the helper agents
+.claude/
+
+# local measurement files (tools/coveragerc)
+.coverage_data/
+.coverage*

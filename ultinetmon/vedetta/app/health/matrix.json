@@ -1,0 +1,171 @@
+[
+  {
+    "id": "H20",
+    "family": "conflict",
+    "tile": "addr",
+    "params": {
+      "min_cycles": 2,
+      "clear_cycles": 3
+    },
+    "signals": [
+      "ARP"
+    ],
+    "scope": "live",
+    "class": "configuration",
+    "severity": "warning",
+    "message_key": "health.h20",
+    "remedy_key": "health.h20.remedy",
+    "detectability": "D1",
+    "status": "active",
+    "since": "next",
+    "existence": {
+      "grade": "A",
+      "sources": [
+        {
+          "title": "IPv4 Address Conflict Detection",
+          "link": "https://www.rfc-editor.org/rfc/rfc5227",
+          "verified": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "H05",
+    "family": "periodic_dropout",
+    "tile": "boot",
+    "params": {
+      "min_cycles": 2,
+      "clear_cycles": 6,
+      "window_s": 86400,
+      "min_drops": 5,
+      "min_period_s": 120,
+      "max_period_s": 21600,
+      "max_cv": 0.35
+    },
+    "signals": [
+      "PRES"
+    ],
+    "scope": "over_time",
+    "class": "hardware",
+    "severity": "warning",
+    "message_key": "health.h05",
+    "remedy_key": "health.h05.remedy",
+    "detectability": "D1",
+    "status": "active",
+    "since": "next",
+    "existence": {
+      "grade": "B",
+      "note": "principles documented; no source found for the exact technique (regularity of the drops as a restart signature)",
+      "sources": [
+        {
+          "title": "On the quality of service of failure detectors (Chen, Toueg, Aguilera, IEEE Trans. Computers, 2002)",
+          "link": "https://doi.org/10.1109/12.980014",
+          "verified": false
+        },
+        {
+          "title": "Failure detection and consensus in the crash-recovery model (Aguilera, Chen, Toueg, Distributed Computing, 2000)",
+          "link": "https://doi.org/10.1007/s004460050070",
+          "verified": false
+        },
+        {
+          "title": "The Statistical Analysis of Series of Events (Cox, Lewis, 1966)",
+          "link": "https://doi.org/10.1007/978-94-011-7801-3",
+          "verified": false
+        },
+        {
+          "title": "Watchdog timer (reference page)",
+          "link": "https://en.wikipedia.org/wiki/Watchdog_timer",
+          "verified": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "H06",
+    "family": "simultaneous_drop",
+    "tile": "drop",
+    "params": {
+      "min_cycles": 1,
+      "clear_cycles": 3,
+      "window_s": 3600,
+      "bin_s": 120,
+      "min_devices": 5,
+      "min_fraction": 0.1
+    },
+    "signals": [
+      "PRES"
+    ],
+    "scope": "over_time",
+    "class": "environment",
+    "severity": "warning",
+    "message_key": "health.h06",
+    "remedy_key": "health.h06.remedy",
+    "detectability": "D1",
+    "status": "active",
+    "since": "next",
+    "existence": {
+      "grade": "B",
+      "note": "correlated failures with a shared upstream cause are documented for switches, routers and power; no source found for access points",
+      "sources": [
+        {
+          "title": "Understanding network failures in data centers (Gill, Jain, Nagappan, SIGCOMM 2011)",
+          "link": "https://doi.org/10.1145/2018436.2018477",
+          "verified": false
+        },
+        {
+          "title": "Fault localization via risk modeling (Kompella et al., IEEE TDSC, 2010)",
+          "link": "https://doi.org/10.1109/tdsc.2009.37",
+          "verified": false
+        },
+        {
+          "title": "Detailed diagnosis in enterprise networks (Kandula et al., SIGCOMM 2009)",
+          "link": "https://doi.org/10.1145/1592568.1592597",
+          "verified": false
+        },
+        {
+          "title": "High speed and robust event correlation (Yemini et al., IEEE Communications Magazine, 1996)",
+          "link": "https://doi.org/10.1109/35.492975",
+          "verified": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "H07",
+    "family": "step_change",
+    "tile": "lat",
+    "params": {
+      "min_cycles": 2,
+      "clear_cycles": 4,
+      "recent_s": 900,
+      "baseline_s": 21600,
+      "min_recent": 5,
+      "min_baseline": 60,
+      "abs_min_ms": 3.0,
+      "ratio": 3.0,
+      "k": 6
+    },
+    "signals": [
+      "LAT"
+    ],
+    "scope": "over_time",
+    "class": "hardware",
+    "severity": "warning",
+    "message_key": "health.h07",
+    "remedy_key": "health.h07.remedy",
+    "detectability": "D1",
+    "status": "active",
+    "since": "next",
+    "existence": {
+      "grade": "B",
+      "note": "a step in a series is a standard problem of statistical monitoring; no source found for the gateway latency of a home network",
+      "sources": [
+        {
+          "title": "Continuous Inspection Schemes (Page, Biometrika 41, 1954): the origin of the cumulative sum chart",
+          "link": "https://doi.org/10.1093/biomet/41.1-2.100",
+          "verified": false
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=UltiNetMon SOC
+GenericName=Network Reconnaissance & Cyber Defense
+Comment=UltiNetMon Pro Network Cartography, Passive TLS SNI & AI Co-Pilot
+Exec=bash -c "cd '%k' && ./vedetta_service.sh start"
+Icon=network-workgroup
+Terminal=false
+Categories=Network;Security;System;Utility;
+Keywords=network;scanner;recon;cartography;security;wifi;
+StartupNotify=true

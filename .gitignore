@@ -1,0 +1,12 @@
+.ultinetmon_data
+.ultinetmon_data/
+.netscan_data
+.netscan_data/
+*.pid
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+browser_evidence/
+rename_to_ultinetmon.py

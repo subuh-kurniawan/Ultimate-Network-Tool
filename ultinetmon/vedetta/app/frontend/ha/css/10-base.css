@@ -1,0 +1,174 @@
+/* Vedetta styled like Home Assistant (/ha). Variables use the same NAMES as the HA frontend, so the page in an
+   iframe looks like part of the dashboard. Everything is in @layer: the layer order declared below decides precedence,
+   not specificity. The feature files (20-80) follow in name order; within one layer, a later file wins on equal specificity.
+   This file: reset, tokens, base, layout, shared components (card, buttons, search, menu, banner, skeletons, snackbar),
+   the frame shared by every dialog (.more-info/.mi*), the .pill shared by menus and port pills, motion and shared keyframes. */
+@layer reset, tokens, base, layout, components, dialog, motion;
+
+/* ------------------------------------------------------------------- reset */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  /* No scroll bar is drawn anywhere (a bar at the side of a card looks dated): everything still scrolls with the wheel, the touch and the keys. */
+  * { scrollbar-width: none; }
+  *::-webkit-scrollbar { display: none; }
+  body, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  /* Beats any component display: [hidden] elements are never shown. */
+  [hidden] { display: none !important; }
+  /* The pages over the page (Networks, Alerts): the page behind does not scroll while one is open. */
+  html:has(:is(#netview, #alertsdlg)[open]) { overflow: hidden; }
+}
+
+/* ------------------------------------------------------------------ tokens */
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --primary-color: #009ac7;              /* the primary blue of Home Assistant (--ha-color-primary-40) */
+    --dark-primary-color: #0288d1;
+    --light-primary-color: #b3e5fc;
+    --accent-color: #ff9800;
+    --primary-background-color: #fafafa;
+    --secondary-background-color: #e5e5e5;
+    --card-background-color: #ffffff;
+    --primary-text-color: #212121;
+    --secondary-text-color: #727272;
+    --disabled-text-color: #bdbdbd;
+    --text-primary-color: #ffffff;
+    --divider-color: rgba(0, 0, 0, 0.12);
+    --state-icon-color: #44739e;
+    --success-color: #43a047;
+    --warning-color: #ffa600;
+    --error-color: #db4437;
+    --info-color: #039be5;
+    --ha-card-border-radius: 12px;
+    --ha-card-border-width: 1px;
+    --ha-card-box-shadow: none;
+    --ha-hover: rgba(0, 0, 0, 0.05);
+    --ha-scrim: rgba(0, 0, 0, 0.4);
+    --ha-snack-bg: #323232;
+    --ha-snack-fg: #ffffff;
+    --ha-c1: var(--primary-color);
+    --ha-c2: var(--accent-color);
+    --ha-c3: #66bb6a;
+    --ha-c4: #926bc7;
+    --ha-c5: #e91e63;
+    --ha-font: Roboto, Noto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    /* The scale of Home Assistant (same names and values as its frontend; the iframe does not receive them from the host, so they are set here once).
+       Font sizes and weights, corner radii, and the named colours (the same in every theme). */
+    --ha-font-size-xs: 10px; --ha-font-size-s: 12px; --ha-font-size-m: 14px; --ha-font-size-l: 16px; --ha-font-size-xl: 20px;
+    --ha-font-weight-normal: 400; --ha-font-weight-medium: 500; --ha-font-weight-bold: 700;
+    --ha-border-radius-sm: 4px; --ha-border-radius-md: 8px; --ha-border-radius-lg: 12px; --ha-border-radius-xl: 16px; --ha-border-radius-pill: 9999px;
+    --light-blue-color: #03a9f4; --orange-color: #ff9800; --green-color: #4caf50; --purple-color: #926bc7;
+    --pink-color: #e91e63; --teal-color: #009688; --amber-color: #ffc107; --indigo-color: #3f51b5;
+    /* Focus ring and readable text versions of the status colors (used by many feature files). */
+    --focus-color: #0277bd;
+    --success-text-color: #2e7d32;
+    --warning-text-color: #b26a00;
+    --error-text-color: #c62828;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --primary-background-color: #111111;
+      --secondary-background-color: #202020;
+      --card-background-color: #1c1c1c;
+      --primary-text-color: #e1e1e1;
+      --secondary-text-color: #9b9b9b;
+      --disabled-text-color: #8a8a8a;
+      --divider-color: rgba(225, 225, 225, 0.12);
+      --state-icon-color: #9e9e9e;
+      --success-color: #66bb6a;
+      --error-color: #ef5350;
+      --ha-hover: rgba(255, 255, 255, 0.07);
+      --ha-snack-bg: #e1e1e1;
+      --ha-snack-fg: #1c1c1c;
+      --focus-color: var(--primary-color);
+      --success-text-color: var(--success-color);
+      --warning-text-color: var(--warning-color);
+      --error-text-color: var(--error-color);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --primary-background-color: #111111;
+    --secondary-background-color: #202020;
+    --card-background-color: #1c1c1c;
+    --primary-text-color: #e1e1e1;
+    --secondary-text-color: #9b9b9b;
+    --disabled-text-color: #8a8a8a;
+    --divider-color: rgba(225, 225, 225, 0.12);
+    --state-icon-color: #9e9e9e;
+    --success-color: #66bb6a;
+    --error-color: #ef5350;
+    --ha-hover: rgba(255, 255, 255, 0.07);
+    --ha-snack-bg: #e1e1e1;
+    --ha-snack-fg: #1c1c1c;
+    --focus-color: var(--primary-color);
+    --success-text-color: var(--success-color);
+    --warning-text-color: var(--warning-color);
+    --error-text-color: var(--error-color);
+  }
+}
+
+/* -------------------------------------------------------------------- base */
+@layer base {
+  html, body { min-height: 100%; }
+  body {
+    background: var(--primary-background-color);
+    color: var(--primary-text-color);
+    font-family: var(--ha-font);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* ?bg=transparent: the iframe blends with the dashboard background. */
+  html[data-bg="transparent"], html[data-bg="transparent"] body { background: transparent; }
+  :focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  .mdi { width: 24px; height: 24px; fill: currentColor; display: block; flex: none; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+  .ha-root { max-width: 1600px; margin: 0 auto; padding: 16px; }
+}
+
+/* ------------------------------------------------------------------ layout */
+@layer layout {
+  .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .view { display: grid; grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); gap: 16px; align-items: start; overflow-anchor: none; }   /* a card that opens moves what is under it; the page does not scroll to compensate */
+  .col-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .col-main { min-width: 0; }
+  /* #card-network: its position (sticky in the side column, in the flow when the cards are stacked) is in the overrides layer of 40-network.css:
+     .ha-card (components) sets position: relative and would win over a rule written here. */
+  .col-side { align-self: stretch; }
+  /* Narrow layout: network, the last 12 hours, log (attached under them, as in the wide layout), devices: every card of the side column has its
+     place (one without it had order 0 and went on top of everything, the last 12 hours on 17/11). Inside Home Assistant the JS follows the host (html.is-narrow, set when the
+     top bar of Home Assistant appears, and data-narrow-host says the host decides). The media query only serves the page before the
+     host answers, outside Home Assistant and without JS. */
+  html.is-narrow .view { grid-template-columns: minmax(0, 1fr); }
+  html.is-narrow .col-side { display: contents; align-self: auto; }
+  html.is-narrow #card-network { order: 1; }
+  html.is-narrow #card-night { order: 2; }
+  html.is-narrow .col-main { order: 4; margin-top: 8px; }      /* the gap of the grid (16) + 8: the first heading is 24 px under the card above, as the groups are among themselves */
+  html.is-narrow #card-log { order: 3; }
+  @media (max-width: 870px) {
+    html:not([data-narrow-host]) .view { grid-template-columns: minmax(0, 1fr); }
+    html:not([data-narrow-host]) .col-side { display: contents; align-self: auto; }
+    html:not([data-narrow-host]) #card-network { order: 1; }
+    html:not([data-narrow-host]) #card-night { order: 2; }
+    html:not([data-narrow-host]) .col-main { order: 4; margin-top: 8px; }
+    html:not([data-narrow-host]) #card-log { order: 3; }
+  }
+  @media (max-width: 520px) {
+    .ha-root { padding: 8px; }
+  }
+
+  /* Compact mode (?compact=1): only the network card and a short list. */
+  html[data-compact] .ha-root { padding: 8px; }
+  html[data-compact] .toolbar { display: none; }
+  html[data-compact] .view { grid-template-columns: minmax(0, 1fr); }
+  html[data-compact] .col-side { display: contents; }
+}
+

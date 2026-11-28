@@ -1,0 +1,175 @@
+/* ------------------------------------------------------------------ motion */
+@layer motion {
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+  @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+  @keyframes tile-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pop-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+  @keyframes slide-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse { 50% { opacity: 0.45; } }
+  @keyframes bump { 30% { transform: scale(1.08); } 100% { transform: none; } }
+  @keyframes ping { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.8); opacity: 0; } }
+  @keyframes item-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @keyframes lens-bob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-1.5px, -1.5px); } }
+  @keyframes deep-blink {
+    0%, 100% { opacity: 0.28; stroke-width: 3; filter: drop-shadow(0 0 0 rgba(3, 169, 244, 0)); }
+    50% { opacity: 1; stroke-width: 5; filter: drop-shadow(0 0 5px rgba(3, 169, 244, 0.9)); }
+  }
+  @keyframes indeterminate { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+  @keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success-color) 55%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 7px transparent; }
+  }
+  @keyframes flash-on {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success-color) 60%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes flash-off {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--error-color) 60%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes fresh {
+    0% { background: color-mix(in srgb, var(--primary-color) 22%, transparent); }
+    100% { background: transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+}
+
+/* -------------------------- overrides (later corrections, strongest layer) */
+@layer overrides {
+  /* Dialog header: the right padding matches the right edge of the More info rows (24 px, 16 px on narrow screens). Every dialog
+     uses it; export re-sets it with #exportdlg. */
+  .mi-header { padding-right: 24px; }
+  @media (max-width: 600px) {
+    .mi-header { padding-right: 16px; }
+  }
+
+  /* Menu: position fixed (placed by JS) so the card does not clip it; one column of titled groups with round pills.
+     .menu .pill must stay in the overrides layer: the dialog-layer .pill (port pills) also matches menu pills. */
+  .menu { position: fixed; overflow-y: auto; width: min(300px, calc(100vw - 16px)); min-width: 0; padding: 4px 14px 10px; }
+  .menu-group { padding: 12px 0 2px; }
+  .menu-group + .menu-group { border-top: 1px solid var(--divider-color); margin-top: 10px; }
+  .menu-label { padding: 0 2px 8px; }
+  .menu-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .menu .pill {
+    /* The size of every button (11-components.css .btn): 34 px, 12.5 px, weight 500, text 1 px lower. */
+    display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--divider-color); box-sizing: border-box;
+    min-height: 34px; padding: 2px 10px 0; font-size: 12.5px; font-weight: 500; line-height: 1;
+    background: transparent; color: var(--primary-text-color); border-radius: 999px; cursor: pointer; font-family: inherit;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .menu .pill:hover { background: var(--ha-hover); }
+  .menu-pills .pill { width: auto; white-space: nowrap; }
+  .menu .pill.lg { flex: 1 1 0; min-width: 0; }
+  .menu .pill[aria-pressed="true"] { background: var(--primary-color); border-color: var(--primary-color); color: #fff; cursor: default; }
+  .menu .pill.md { flex: 1 1 0; min-width: 0; padding: 2px 8px 0; }
+  /* Speed buttons: the name and, under it, how often the check runs. */
+  .menu .pill.speed { flex-direction: column; gap: 1px; min-height: 46px; padding: 5px 8px; line-height: 1.2; }      /* two lines (name and how often): the only taller one */
+  .menu .pill.speed .pill-sub { font-size: 11px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .menu .pill.speed[aria-pressed="true"] .pill-sub { opacity: 0.85; }
+  /* Pause menu pill at full width (it is "lg full": must come after .menu .pill.lg). */
+  .menu .pill.full { flex: 1 1 100%; }
+  .menu-hint { padding: 8px 2px 0; font-size: 12px; color: var(--secondary-text-color); }
+  /* The foot of the menu: same box as the rows above (margin, divider, padding 12/2/4), so the text starts and the icon ends where theirs do. On the left the
+     repository, small and quiet; on the right, only while there is an update, the red arrow (18 px, like the icons of the rows). */
+  .menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 12px 2px 4px; border-top: 1px solid var(--divider-color); }
+  .menu-repo { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--ha-font-size-s); letter-spacing: 0.02em; color: var(--secondary-text-color);
+    text-decoration: none; transition: color 0.15s; }
+  .menu-repo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu-repo .mdi { width: 14px; height: 14px; flex: none; opacity: 0.7; }
+  .menu-repo:hover { color: var(--primary-color); }
+  .menu-repo:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; border-radius: 4px; }
+  .menu-upd { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: 4px;
+    background: transparent; color: var(--error-color); cursor: pointer; transition: transform 0.15s; }
+  .menu-upd .mdi { width: 18px; height: 18px; }
+  .menu-upd:hover { transform: translateY(-1px); }
+  .menu-upd:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+
+  /* Menu entries that open a dialog: one line each, one under the other, icon on the right. */
+  .menu-link { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 10px; padding: 12px 2px 4px;
+    border: 0; border-top: 1px solid var(--divider-color); border-radius: 0; background: transparent; color: var(--primary-text-color); font: inherit; cursor: pointer; }
+  .menu-link:hover { color: var(--primary-color); }
+  .menu-link .mdi { width: 18px; height: 18px; color: var(--secondary-text-color); }
+  /* the number of ignored devices (same look as the count of a group) */
+  .menu-count { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 9px; font-size: 12px; font-weight: 500; line-height: 18px; vertical-align: 1px; color: var(--secondary-text-color); background: color-mix(in srgb, var(--secondary-text-color) 16%, transparent); }
+  .menu-link.next { margin-top: 0; border-top: 0; padding-top: 8px; }
+  /* The download arrow fills only 71% of its box (the cog 83%, the crossed eye 92%): a larger box gives it the same apparent size, and the negative margin keeps its centre and the row height. */
+  .menu-link.menu-export .mdi { width: 21px; height: 21px; margin: -1.5px -1.5px -1.5px 0; }
+
+  /* The one-time invitation to star the project: a small star on the menu button (over the page, nothing moves) and the first entry of the menu. */
+  .star-badge { position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+    background: var(--card-background-color); box-shadow: 0 0 0 2px var(--card-background-color); color: var(--warning-color); pointer-events: none;
+    animation: star-ping 2.4s ease-out infinite; }
+  .star-badge[hidden] { display: none; }
+  .star-badge .mdi { width: 12px; height: 12px; color: inherit; }
+  /* The update dot: a red dot at the lower right of the menu button, over the page (nothing moves); it goes away when the menu is opened. */
+  .upd-dot { position: absolute; bottom: 5px; right: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--error-color);
+    box-shadow: 0 0 0 2px var(--card-background-color); pointer-events: none; }
+  .upd-dot[hidden] { display: none; }
+  @keyframes star-ping { 0% { box-shadow: 0 0 0 2px var(--card-background-color), 0 0 0 2px color-mix(in srgb, var(--warning-color) 55%, transparent); }
+    100% { box-shadow: 0 0 0 2px var(--card-background-color), 0 0 0 12px transparent; } }
+  .menu-link.star-entry { margin-top: 0; padding: 12px 2px; border-top: 0; border-bottom: 1px solid var(--divider-color); text-decoration: none; }
+  .star-entry .star-text small { display: block; margin-top: 1px; font-size: 12px; color: var(--secondary-text-color); }
+  .menu-link.star-entry .mdi { width: 22px; height: 22px; color: var(--warning-color); }
+  @media (prefers-reduced-motion: reduce) { .star-badge { animation: none; } }
+
+  /* Themed select (the language in the menu, and any selection that comes): the button looks like a field, the list like the menu. */
+  .sel-btn { position: relative; display: flex; align-items: center; width: 100%; height: 34px; padding: 2px 40px 0 44px; border: 1px solid var(--divider-color); border-radius: 17px;
+    background: transparent; color: var(--primary-text-color); font: inherit; font-size: 12.5px; font-weight: 500; text-align: left; cursor: pointer; }
+  .sel-btn:hover { background: var(--ha-hover); }
+  .sel-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+  .sel-btn[aria-expanded="true"] { border-color: var(--primary-color); }
+  .sel-btn .sel-ic, .sel-btn .sel-chev { top: 0; bottom: 0; margin-block: auto; }      /* centred in the box whatever the padding on top (the text is 1 px lower) */
+  .sel-btn .sel-ic { position: absolute; left: 14px; width: 20px; height: 20px; color: var(--secondary-text-color); }
+  .sel-btn .sel-chev { position: absolute; right: 12px; width: 20px; height: 20px; color: var(--secondary-text-color); transition: transform 0.15s; }
+  .sel-btn[aria-expanded="true"] .sel-chev { transform: rotate(180deg); }
+  .sel-list { position: fixed; z-index: 60; margin: 0; padding: 4px 0; list-style: none; box-sizing: border-box; overflow-y: auto; max-height: 60vh;
+    background: var(--card-background-color); border: 1px solid var(--divider-color); border-radius: 12px; transform-origin: top center; animation: pop-in 0.14s ease-out;
+    box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12); }
+  .sel-list:focus { outline: none; }
+  .sel-li { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 0 4px; padding: 0 12px; border-radius: 8px; color: var(--primary-text-color); cursor: pointer; }
+  .sel-li.act { background: var(--ha-hover); }
+  .sel-li[aria-selected="true"] { color: var(--primary-color); }
+  .sel-li .mdi { width: 20px; height: 20px; visibility: hidden; }
+  .sel-li[aria-selected="true"] .mdi { visibility: visible; }
+
+  /* Visual polish, shared part: focus ring, card titles, search, touch target. */
+  :focus-visible { outline-color: var(--focus-color); }
+  /* Plainer card titles (every .ch-title is in a .card-header, where .card-header .ch-title below wins) */
+  .ch-title { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+  /* Search: filled field without border */
+  .search { border: 0; background: color-mix(in srgb, var(--primary-text-color) 8%, transparent); }
+  .search:focus-within { box-shadow: 0 0 0 2px var(--focus-color); }
+  /* Touch target */
+  .snack-action { min-height: 44px; }
+
+  /* Values read from the Home Assistant frontend source (ha-card.ts, hass-subpage.ts, ha-icon-button.ts, ha-button.ts,
+     typography.globals.ts): .card-header 24 px / 1.2 / weight 400; bar: title 20 px, 48 px buttons, 12 px padding; buttons and
+     chips 14 px. */
+  .card-header { padding: 20px 8px 20px 16px; gap: 8px; }
+  .card-header.slim { padding: 16px 16px 8px; }
+  .card-header .ch-title { font-size: 24px; line-height: 1.2; font-weight: 400; letter-spacing: -0.012em; }
+  .card-header .ch-title.small, .card-header.slim .ch-title { font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: 0; }
+  .card-header .ch-sub { font-size: 14px; line-height: 1.6; margin-top: 4px; }
+  .icon-btn.small { width: 48px; height: 48px; }
+  .icon-btn.small .mdi, .icon-btn .mdi { width: 24px; height: 24px; }
+  .ch-ic { width: 48px; height: 48px; }
+
+  /* Fixed debug-mode badge: always visible, in a corner, above everything. */
+  #debug-badge {
+    position: fixed; z-index: 9999; left: 12px; bottom: 12px; padding: 4px 12px; border-radius: 16px;
+    background: var(--warning-color); color: #000; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); pointer-events: none;
+  }
+
+  /* Every dialog body is the containing block of the evidence pop-up and of the brand logo of the sheet. */
+  .mi { position: relative; }
+
+  /* Shared blink: used by the busy scan button (tiles) and the paused live LED (network). Kept in the overrides layer where it was
+     defined. */
+  @keyframes nd-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+}
