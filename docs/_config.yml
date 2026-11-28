@@ -1,0 +1,14 @@
+title: UltiNetMon Pro Documentation
+description: Enterprise Network Cartography, Threat Hunter, Wireshark Sniffer & Offline AI Co-Pilot
+theme: jekyll-theme-cayman
+baseurl: "/Ultimate-Network-Tool"
+url: "https://subuh-kurniawan.github.io"
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
