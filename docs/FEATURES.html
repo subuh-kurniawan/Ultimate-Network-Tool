@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comprehensive Features & Capabilities — UltiNetMon Pro Docs</title>
-  <meta name="description" content="Full breakdown of all 10 core subsystems: Topology Cartography, Threat Hunter, Sniffer, Cloud Telemetry, and AI Co-Pilot.">
+  <title>Fitur & Kapabilitas Lengkap — UltiNetMon Pro Docs</title>
+  <meta name="description" content="Panduan mendalam 10 subsistem: Kartografi Topologi, Pemburu Ancaman, Sniffer, Telemetri Cloud, dan AI Co-Pilot.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%22><text y=%2222%22 font-size=%2222%22>🛡️</text></svg>">
   <style>
     :root {
@@ -367,16 +367,16 @@
       <span class="brand-badge">SOC v2.8</span>
     </a>
     <nav>
-      <a href="index.html#features" id="nav_features">Features</a>
-      <a href="ARCHITECTURE.html" id="nav_arch">Architecture</a>
-      <a href="FEATURES.html" id="nav_feats">Capabilities</a>
-      <a href="CYBER_DEFENSE.html" id="nav_defense">Cyber Defense</a>
-      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Deployment</a>
+      <a href="index.html#features" id="nav_features">Fitur</a>
+      <a href="ARCHITECTURE.html" id="nav_arch">Arsitektur</a>
+      <a href="FEATURES.html" id="nav_feats">Kapabilitas</a>
+      <a href="CYBER_DEFENSE.html" id="nav_defense">Pertahanan Siber</a>
+      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Penerapan</a>
       <a href="API_REFERENCE.html" id="nav_api">API</a>
-      <a href="CREDITS.html" id="nav_credits">Credits</a>
+      <a href="CREDITS.html" id="nav_credits">Kredit</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">ID / EN</span></button>
+      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">🇮🇩 ID</span></button>
       <a href="https://github.com/subuh-kurniawan/Ultimate-Network-Tool" target="_blank" rel="noopener" class="github-link">
         <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -387,13 +387,87 @@
   <!-- Main Content -->
   <main class="container">
     <div class="breadcrumb">
-      <a href="index.html">Home</a> &rsaquo; <span>Comprehensive Features & Capabilities</span>
+      <a href="index.html">Beranda</a> &rsaquo; <span>Fitur & Kapabilitas Lengkap</span>
     </div>
 
     <article class="doc-content">
       <h1>🌟 Comprehensive Feature Breakdown / Panduan Fitur Lengkap</h1>
 
-<a href="#english">English</a> | <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<a href="#bahasa-indonesia">Bahasa Indonesia</a> | <a href="#english">English</a>
+<hr>
+<a name="bahasa-indonesia"></a>
+<h2>🇮🇩 Bahasa Indonesia</h2>
+
+<p>UltiNetMon Pro menggabungkan 10 kapabilitas SOC/NOC kelas enterprise ke dalam satu aplikasi ringan.</p>
+
+<h3>1. Kartografi Topologi Vektor dengan Time-Travel Drift Differ</h3>
+<ul>
+<li><strong>Kanvas Fisika Interaktif</strong>: Graf vektor real-time menggunakan vis.js dengan simulasi gravitasi antar node.</li>
+<li><strong>Pembagian Tingkat Hierarki</strong>:</li>
+<li><strong>Tingkat 0</strong>: WAN / Uplink Internet Publik.</li>
+<li><strong>Tingkat 1</strong>: Router Gateway Utama (<code>192.168.0.1</code>).</li>
+<li><strong>Tingkat 2</strong>: Access Point, Repeater WiFi, dan Switch Jaringan.</li>
+<li><strong>Tingkat 3</strong>: Komputer, Laptop, Ponsel, dan Perangkat IoT.</li>
+<li><strong>Time-Travel Drift Differ</strong>: Membandingkan status jaringan saat ini dengan snapshot sebelumnya:</li>
+<li>🟢 <strong>NEW</strong>: Perangkat baru yang baru bergabung.</li>
+<li>🔴 <strong>OFFLINE</strong>: Perangkat yang terputus dari jaringan.</li>
+<li>🟡 <strong>DRIFT</strong>: Perangkat yang mengalami perubahan IP atau atribut MAC.</li>
+</ul>
+<hr>
+<h3>2. Kategori Tiles & Donut Gauge Siklus Pemindaian</h3>
+<ul>
+<li><strong>Cincin Siklus Real-Time</strong>: Gauge SVG donat yang memantau hitung mundur dan status pemindai latar belakang.</li>
+<li><strong>Grup Filter Kategori</strong>: Memilah perangkat berdasarkan peran fungsionalnya (Gateway, Apple, PC, Mobile, IoT).</li>
+<li><strong>Sparkbar Histori 24 Jam</strong>: Grafik mini keaktifan perangkat selama 24 jam terakhir.</li>
+</ul>
+<hr>
+<h3>3. Cyber Threat Hunter & Perisai Pertahanan Aktif</h3>
+<ul>
+<li><strong>Audit Keracunan ARP (ARP Poisoning)</strong>: Mendeteksi serangan Man-in-the-Middle (MITM) saat ada alamat MAC duplikat yang mengklaim beberapa IP berbeda.</li>
+<li><strong>Verifikasi Integritas DNS</strong>: Mengaudit resolusi DNS lokal terhadap DNS terenkripsi (DoH) Cloudflare (<code>1.1.1.1</code>) dan Google (<code>8.8.8.8</code>) untuk mengungkap pembajakan DNS.</li>
+<li><strong>Deteksi Rogue DHCP</strong>: Mendeteksi server DHCP liar/palsu yang membagikan rute gateway salah.</li>
+<li><strong>Perisai Pertahanan Aktif</strong>: Menghasilkan perintah binding ARP statis (<code>arp -s</code>) untuk mengunci tabel ARP kernel.</li>
+<li><strong>Generator Karantina Host</strong>: Menghasilkan aturan firewall kernel (<code>pfctl</code> di macOS, <code>iptables</code> di Linux) untuk mengisolasi perangkat mencurigakan seketika.</li>
+</ul>
+<hr>
+<h3>4. Sniffer Paket Sekelas Wireshark & Ekspor PCAP</h3>
+<ul>
+<li><strong>Sniffer Native L2/L3</strong>: Menangkap paket data langsung tanpa memerlukan library pihak ketiga.</li>
+<li><strong>Dual-Pane Hex Dump</strong>: Tampilan 16-byte kanonikal heksadesimal berdampingan dengan karakter teks ASCII.</li>
+<li><strong>Diseksi Pohon Protokol</strong>: Membedah header Ethernet II, IPv4, ARP, ICMP, TCP, dan UDP.</li>
+<li><strong>Ekspor Biner PCAP</strong>: Menghasilkan file <code>.pcap</code> biner yang dapat langsung dibuka di Wireshark.</li>
+</ul>
+<hr>
+<h3>5. Diseksi Pasif TLS SNI & Telemetri Cloud</h3>
+<ul>
+<li><strong>Pemetaan Cloud Tanpa Interupsi</strong>: Membaca Server Name Indication (SNI) dari paket TLS Client Hello.</li>
+<li><strong>Identifikasi Platform Cloud</strong>: Memetakan koneksi perangkat IoT ke server cloud utama (Tuya, Apple, Google, AWS, Cloudflare, Xiaomi, Azure).</li>
+</ul>
+<hr>
+<h3>6. AI Co-Pilot Jaringan Offline</h3>
+<ul>
+<li><strong>Zero Cloud Leakage</strong>: Berjalan 100% lokal tanpa API key dan tanpa membocorkan data jaringan ke internet.</li>
+<li><strong>Skenario Triage 1-Klik</strong>:</li>
+<li>🩺 Diagnosis Latensi & Jitter</li>
+<li>🛡️ Eksekusi Karantina Host Terisolasi</li>
+<li>⚡ Optimasi Bufferbloat & Manajemen Antrean QoS</li>
+<li>🚨 Penyelidikan Perangkat Asing (Rogue Device)</li>
+<li><strong>Konsol Diagnostik Interaktif</strong>: Mesin tanya-jawab berbasis penalaran aturan lokal.</li>
+</ul>
+<hr>
+<h3>7. Vedetta Network Doctor</h3>
+<p><em> <strong>Addresses</strong>: Mendeteksi tabrakan alamat IP ganda (</em>duplicate IP*).</p>
+<ul>
+<li><strong>Drops</strong>: Mendeteksi pemadaman serentak kelompok host.</li>
+<li><strong>Restarts / Flapping</strong>: Menandai link WiFi/LAN yang sering putus-nyambung.</li>
+<li><strong>Latency</strong>: Mengukur lonjakan latensi gateway terhadap batas normal.</li>
+</ul>
+<hr>
+<h3>8. Benchmark QoS Bufferbloat & Pengukur Bandwidth</h3>
+<p><em> Mengukur latensi dasar (</em>unloaded<em>) dibandingkan dengan latensi saat jalur penuh (</em>loaded*).</p>
+<ul>
+<li>Memberikan nilai grade bufferbloat dari <strong>A+</strong> (sangat prima) hingga <strong>F</strong> (antrean buffer kritis).</li>
+</ul>
 <hr>
 <a name="english"></a>
 <h2>🇬🇧 English</h2>
@@ -489,79 +563,6 @@
 <li>Grades bufferbloat from <strong>A+</strong> (flawless QoS) down to <strong>F</strong> (critical buffer congestion).</li>
 </ul>
 <hr>
-<a name="bahasa-indonesia"></a>
-<h2>🇮🇩 Bahasa Indonesia</h2>
-
-<p>UltiNetMon Pro menggabungkan 10 kapabilitas SOC/NOC kelas enterprise ke dalam satu aplikasi ringan.</p>
-
-<h3>1. Kartografi Topologi Vektor dengan Time-Travel Drift Differ</h3>
-<ul>
-<li><strong>Kanvas Fisika Interaktif</strong>: Graf vektor real-time menggunakan vis.js dengan simulasi gravitasi antar node.</li>
-<li><strong>Pembagian Tingkat Hierarki</strong>:</li>
-<li><strong>Tingkat 0</strong>: WAN / Uplink Internet Publik.</li>
-<li><strong>Tingkat 1</strong>: Router Gateway Utama (<code>192.168.0.1</code>).</li>
-<li><strong>Tingkat 2</strong>: Access Point, Repeater WiFi, dan Switch Jaringan.</li>
-<li><strong>Tingkat 3</strong>: Komputer, Laptop, Ponsel, dan Perangkat IoT.</li>
-<li><strong>Time-Travel Drift Differ</strong>: Membandingkan status jaringan saat ini dengan snapshot sebelumnya:</li>
-<li>🟢 <strong>NEW</strong>: Perangkat baru yang baru bergabung.</li>
-<li>🔴 <strong>OFFLINE</strong>: Perangkat yang terputus dari jaringan.</li>
-<li>🟡 <strong>DRIFT</strong>: Perangkat yang mengalami perubahan IP atau atribut MAC.</li>
-</ul>
-<hr>
-<h3>2. Kategori Tiles & Donut Gauge Siklus Pemindaian</h3>
-<ul>
-<li><strong>Cincin Siklus Real-Time</strong>: Gauge SVG donat yang memantau hitung mundur dan status pemindai latar belakang.</li>
-<li><strong>Grup Filter Kategori</strong>: Memilah perangkat berdasarkan peran fungsionalnya (Gateway, Apple, PC, Mobile, IoT).</li>
-<li><strong>Sparkbar Histori 24 Jam</strong>: Grafik mini keaktifan perangkat selama 24 jam terakhir.</li>
-</ul>
-<hr>
-<h3>3. Cyber Threat Hunter & Perisai Pertahanan Aktif</h3>
-<ul>
-<li><strong>Audit Keracunan ARP (ARP Poisoning)</strong>: Mendeteksi serangan Man-in-the-Middle (MITM) saat ada alamat MAC duplikat yang mengklaim beberapa IP berbeda.</li>
-<li><strong>Verifikasi Integritas DNS</strong>: Mengaudit resolusi DNS lokal terhadap DNS terenkripsi (DoH) Cloudflare (<code>1.1.1.1</code>) dan Google (<code>8.8.8.8</code>) untuk mengungkap pembajakan DNS.</li>
-<li><strong>Deteksi Rogue DHCP</strong>: Mendeteksi server DHCP liar/palsu yang membagikan rute gateway salah.</li>
-<li><strong>Perisai Pertahanan Aktif</strong>: Menghasilkan perintah binding ARP statis (<code>arp -s</code>) untuk mengunci tabel ARP kernel.</li>
-<li><strong>Generator Karantina Host</strong>: Menghasilkan aturan firewall kernel (<code>pfctl</code> di macOS, <code>iptables</code> di Linux) untuk mengisolasi perangkat mencurigakan seketika.</li>
-</ul>
-<hr>
-<h3>4. Sniffer Paket Sekelas Wireshark & Ekspor PCAP</h3>
-<ul>
-<li><strong>Sniffer Native L2/L3</strong>: Menangkap paket data langsung tanpa memerlukan library pihak ketiga.</li>
-<li><strong>Dual-Pane Hex Dump</strong>: Tampilan 16-byte kanonikal heksadesimal berdampingan dengan karakter teks ASCII.</li>
-<li><strong>Diseksi Pohon Protokol</strong>: Membedah header Ethernet II, IPv4, ARP, ICMP, TCP, dan UDP.</li>
-<li><strong>Ekspor Biner PCAP</strong>: Menghasilkan file <code>.pcap</code> biner yang dapat langsung dibuka di Wireshark.</li>
-</ul>
-<hr>
-<h3>5. Diseksi Pasif TLS SNI & Telemetri Cloud</h3>
-<ul>
-<li><strong>Pemetaan Cloud Tanpa Interupsi</strong>: Membaca Server Name Indication (SNI) dari paket TLS Client Hello.</li>
-<li><strong>Identifikasi Platform Cloud</strong>: Memetakan koneksi perangkat IoT ke server cloud utama (Tuya, Apple, Google, AWS, Cloudflare, Xiaomi, Azure).</li>
-</ul>
-<hr>
-<h3>6. AI Co-Pilot Jaringan Offline</h3>
-<ul>
-<li><strong>Zero Cloud Leakage</strong>: Berjalan 100% lokal tanpa API key dan tanpa membocorkan data jaringan ke internet.</li>
-<li><strong>Skenario Triage 1-Klik</strong>:</li>
-<li>🩺 Diagnosis Latensi & Jitter</li>
-<li>🛡️ Eksekusi Karantina Host Terisolasi</li>
-<li>⚡ Optimasi Bufferbloat & Manajemen Antrean QoS</li>
-<li>🚨 Penyelidikan Perangkat Asing (Rogue Device)</li>
-<li><strong>Konsol Diagnostik Interaktif</strong>: Mesin tanya-jawab berbasis penalaran aturan lokal.</li>
-</ul>
-<hr>
-<h3>7. Vedetta Network Doctor</h3>
-<p><em> <strong>Addresses</strong>: Mendeteksi tabrakan alamat IP ganda (</em>duplicate IP*).</p>
-<ul>
-<li><strong>Drops</strong>: Mendeteksi pemadaman serentak kelompok host.</li>
-<li><strong>Restarts / Flapping</strong>: Menandai link WiFi/LAN yang sering putus-nyambung.</li>
-<li><strong>Latency</strong>: Mengukur lonjakan latensi gateway terhadap batas normal.</li>
-</ul>
-<hr>
-<h3>8. Benchmark QoS Bufferbloat & Pengukur Bandwidth</h3>
-<p><em> Mengukur latensi dasar (</em>unloaded<em>) dibandingkan dengan latensi saat jalur penuh (</em>loaded*).</p>
-<ul>
-<li>Memberikan nilai grade bufferbloat dari <strong>A+</strong> (sangat prima) hingga <strong>F</strong> (antrean buffer kritis).</li>
-</ul>
     </article>
   </main>
 
@@ -573,14 +574,14 @@
 
   <!-- Footer -->
   <footer>
-    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Distributed under the MIT License.</p>
+    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Didistribusikan di bawah Lisensi MIT.</p>
     <p style="margin-top: 0.5rem;">
-      <a href="ARCHITECTURE.html">Architecture</a> &bull;
-      <a href="FEATURES.html">Features</a> &bull;
-      <a href="CYBER_DEFENSE.html">Cyber Defense</a> &bull;
-      <a href="DEPLOYMENT_GUIDE.html">Deployment</a> &bull;
-      <a href="API_REFERENCE.html">API Reference</a> &bull;
-      <a href="CREDITS.html">Credits</a>
+      <a href="ARCHITECTURE.html">Arsitektur</a> &bull;
+      <a href="FEATURES.html">Fitur</a> &bull;
+      <a href="CYBER_DEFENSE.html">Pertahanan Siber</a> &bull;
+      <a href="DEPLOYMENT_GUIDE.html">Penerapan</a> &bull;
+      <a href="API_REFERENCE.html">Referensi API</a> &bull;
+      <a href="CREDITS.html">Kredit</a>
     </p>
   </footer>
 
@@ -610,7 +611,7 @@
     
     function setLang(lang) {
       currentLangSpan.textContent = lang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
-      const targetAnchor = lang === 'id' ? '#bahasa-indonesia' : '#english';
+      const targetAnchor = lang === 'en' ? '#english' : '#bahasa-indonesia';
       const el = document.querySelector(targetAnchor);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
@@ -619,14 +620,16 @@
     }
 
     langToggleBtn.addEventListener('click', () => {
-      const current = localStorage.getItem('ultinetmon_doc_lang') || 'en';
-      setLang(current === 'en' ? 'id' : 'en');
+      const current = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      setLang(current === 'id' ? 'en' : 'id');
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      const saved = localStorage.getItem('ultinetmon_doc_lang');
-      if (saved) {
-        currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      const saved = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      if (saved === 'en') {
+        const el = document.querySelector('#english');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     });
   </script>

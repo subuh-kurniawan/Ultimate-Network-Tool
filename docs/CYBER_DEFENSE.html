@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cyber Threat Hunting & Active Defense — UltiNetMon Pro Docs</title>
-  <meta name="description" content="Deep dive into ARP poisoning audit, DNS-over-HTTPS verification, Rogue DHCP detection, and kernel host quarantine scripts.">
+  <title>Pertahanan Siber Aktif & Karantina Host — UltiNetMon Pro Docs</title>
+  <meta name="description" content="Audit keracunan ARP, verifikasi DNS-over-HTTPS, deteksi Rogue DHCP, dan skrip karantina host.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%22><text y=%2222%22 font-size=%2222%22>🛡️</text></svg>">
   <style>
     :root {
@@ -367,16 +367,16 @@
       <span class="brand-badge">SOC v2.8</span>
     </a>
     <nav>
-      <a href="index.html#features" id="nav_features">Features</a>
-      <a href="ARCHITECTURE.html" id="nav_arch">Architecture</a>
-      <a href="FEATURES.html" id="nav_feats">Capabilities</a>
-      <a href="CYBER_DEFENSE.html" id="nav_defense">Cyber Defense</a>
-      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Deployment</a>
+      <a href="index.html#features" id="nav_features">Fitur</a>
+      <a href="ARCHITECTURE.html" id="nav_arch">Arsitektur</a>
+      <a href="FEATURES.html" id="nav_feats">Kapabilitas</a>
+      <a href="CYBER_DEFENSE.html" id="nav_defense">Pertahanan Siber</a>
+      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Penerapan</a>
       <a href="API_REFERENCE.html" id="nav_api">API</a>
-      <a href="CREDITS.html" id="nav_credits">Credits</a>
+      <a href="CREDITS.html" id="nav_credits">Kredit</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">ID / EN</span></button>
+      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">🇮🇩 ID</span></button>
       <a href="https://github.com/subuh-kurniawan/Ultimate-Network-Tool" target="_blank" rel="noopener" class="github-link">
         <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -387,13 +387,30 @@
   <!-- Main Content -->
   <main class="container">
     <div class="breadcrumb">
-      <a href="index.html">Home</a> &rsaquo; <span>Cyber Threat Hunting & Active Defense</span>
+      <a href="index.html">Beranda</a> &rsaquo; <span>Pertahanan Siber Aktif & Karantina Host</span>
     </div>
 
     <article class="doc-content">
       <h1>🛡️ Cyber Threat Hunting & Active Defense / Panduan Pertahanan Siber Aktif</h1>
 
-<a href="#english">English</a> | <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<a href="#bahasa-indonesia">Bahasa Indonesia</a> | <a href="#english">English</a>
+<hr>
+<a name="bahasa-indonesia"></a>
+<h2>🇮🇩 Bahasa Indonesia</h2>
+
+<p>UltiNetMon Pro dilengkapi mesin pemburu ancaman otonom yang dirancang sesuai standar penanganan insiden <strong>NIST SP 800-61 Rev. 2</strong>.</p>
+
+<h3>1. Deteksi Keracunan Cache ARP (ARP Poisoning)</h3>
+<p>Mesin secara periodik memeriksa tabel tetangga ARP kernel. Jika satu alamat MAC terikat ke lebih dari satu alamat IP unik aktif (di luar broadcast/multicast), sistem langsung menandai adanya potensi serangan Man-in-the-Middle (MITM).</p>
+
+<h3>2. Verifikasi Integritas DNS (DoH RFC 8484)</h3>
+<p>Resolusi DNS lokal untuk domain uji diverifikasi silang dengan kueri terenkripsi HTTPS ke resolver Cloudflare (<code>1.1.1.1</code>) dan Google (<code>8.8.8.8</code>). Ketidakcocokan hasil alamat IP mengungkap adanya pembajakan DNS oleh ISP atau penyerang lokal.</p>
+
+<h3>3. Pertahanan Aktif: Penguncian ARP Statis</h3>
+<p>Untuk mencegah penimpaan cache ARP oleh penyerang, UltiNetMon menghasilkan skrip penguncian tabel ARP statis otomatis.</p>
+
+<h3>4. Generator Karantina Host Terisolasi</h3>
+<p>Jika suatu perangkat terindikasi disusupi atau membahayakan jaringan, UltiNetMon menghasilkan aturan firewall kernel (<code>pfctl</code> di macOS dan <code>iptables</code> di Linux) untuk mengisolasi perangkat tersebut dari lalu lintas jaringan dalam 1 klik.</p>
 <hr>
 <a name="english"></a>
 <h2>🇬🇧 English</h2>
@@ -437,23 +454,6 @@
 <p><pre><code class="language-bash">sudo iptables -I FORWARD -s 192.168.0.x -j DROP</p>
 <p>sudo iptables -I INPUT -s 192.168.0.x -j DROP</code></pre></p>
 <hr>
-<a name="bahasa-indonesia"></a>
-<h2>🇮🇩 Bahasa Indonesia</h2>
-
-<p>UltiNetMon Pro dilengkapi mesin pemburu ancaman otonom yang dirancang sesuai standar penanganan insiden <strong>NIST SP 800-61 Rev. 2</strong>.</p>
-
-<h3>1. Deteksi Keracunan Cache ARP (ARP Poisoning)</h3>
-<p>Mesin secara periodik memeriksa tabel tetangga ARP kernel. Jika satu alamat MAC terikat ke lebih dari satu alamat IP unik aktif (di luar broadcast/multicast), sistem langsung menandai adanya potensi serangan Man-in-the-Middle (MITM).</p>
-
-<h3>2. Verifikasi Integritas DNS (DoH RFC 8484)</h3>
-<p>Resolusi DNS lokal untuk domain uji diverifikasi silang dengan kueri terenkripsi HTTPS ke resolver Cloudflare (<code>1.1.1.1</code>) dan Google (<code>8.8.8.8</code>). Ketidakcocokan hasil alamat IP mengungkap adanya pembajakan DNS oleh ISP atau penyerang lokal.</p>
-
-<h3>3. Pertahanan Aktif: Penguncian ARP Statis</h3>
-<p>Untuk mencegah penimpaan cache ARP oleh penyerang, UltiNetMon menghasilkan skrip penguncian tabel ARP statis otomatis.</p>
-
-<h3>4. Generator Karantina Host Terisolasi</h3>
-<p>Jika suatu perangkat terindikasi disusupi atau membahayakan jaringan, UltiNetMon menghasilkan aturan firewall kernel (<code>pfctl</code> di macOS dan <code>iptables</code> di Linux) untuk mengisolasi perangkat tersebut dari lalu lintas jaringan dalam 1 klik.</p>
-
     </article>
   </main>
 
@@ -465,14 +465,14 @@
 
   <!-- Footer -->
   <footer>
-    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Distributed under the MIT License.</p>
+    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Didistribusikan di bawah Lisensi MIT.</p>
     <p style="margin-top: 0.5rem;">
-      <a href="ARCHITECTURE.html">Architecture</a> &bull;
-      <a href="FEATURES.html">Features</a> &bull;
-      <a href="CYBER_DEFENSE.html">Cyber Defense</a> &bull;
-      <a href="DEPLOYMENT_GUIDE.html">Deployment</a> &bull;
-      <a href="API_REFERENCE.html">API Reference</a> &bull;
-      <a href="CREDITS.html">Credits</a>
+      <a href="ARCHITECTURE.html">Arsitektur</a> &bull;
+      <a href="FEATURES.html">Fitur</a> &bull;
+      <a href="CYBER_DEFENSE.html">Pertahanan Siber</a> &bull;
+      <a href="DEPLOYMENT_GUIDE.html">Penerapan</a> &bull;
+      <a href="API_REFERENCE.html">Referensi API</a> &bull;
+      <a href="CREDITS.html">Kredit</a>
     </p>
   </footer>
 
@@ -502,7 +502,7 @@
     
     function setLang(lang) {
       currentLangSpan.textContent = lang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
-      const targetAnchor = lang === 'id' ? '#bahasa-indonesia' : '#english';
+      const targetAnchor = lang === 'en' ? '#english' : '#bahasa-indonesia';
       const el = document.querySelector(targetAnchor);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
@@ -511,14 +511,16 @@
     }
 
     langToggleBtn.addEventListener('click', () => {
-      const current = localStorage.getItem('ultinetmon_doc_lang') || 'en';
-      setLang(current === 'en' ? 'id' : 'en');
+      const current = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      setLang(current === 'id' ? 'en' : 'id');
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      const saved = localStorage.getItem('ultinetmon_doc_lang');
-      if (saved) {
-        currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      const saved = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      if (saved === 'en') {
+        const el = document.querySelector('#english');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     });
   </script>

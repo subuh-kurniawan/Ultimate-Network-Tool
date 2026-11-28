@@ -1,6 +1,76 @@
 # 🚀 Multiplatform Deployment Guide / Panduan Penerapan Lintas Platform
 
-[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
+
+---
+
+<a name="bahasa-indonesia"></a>
+## 🇮🇩 Bahasa Indonesia
+
+UltiNetMon Pro dilengkapi peluncur latar belakang (*headless*) yang disesuaikan secara khusus untuk setiap sistem operasi utama.
+
+### Kebutuhan Sistem
+* Python versi 3.7 atau lebih baru sudah terpasang.
+* Tidak memerlukan instalasi paket tambahan (`pip install`).
+
+---
+
+### 🍎 Penerapan di macOS
+
+#### Opsi 1: Menubar Native & Aplikasi Headless (Direkomendasikan)
+1. Klik dua kali `UltiNetMon.app` atau buka melalui Spotlight.
+2. Layanan latar belakang akan berjalan di `http://localhost:7788`.
+3. Ikon status native Cocoa (`🛡️ UltiNetMon`) akan muncul di bilah menu atas macOS.
+4. Klik ikon menubar untuk melihat status aktif, membuka dashboard di browser, atau mematikan layanan.
+5. Untuk mematikan seluruh proses, klik dua kali `Stop UltiNetMon.app` atau pilih opsi **Quit** pada menubar.
+
+#### Opsi 2: Baris Perintah Terminal
+```bash
+# Menjalankan di latar belakang
+./ultinetmon_service.sh start
+
+# Memeriksa status proses
+./ultinetmon_service.sh status
+
+# Menghentikan layanan
+./ultinetmon_service.sh stop
+```
+
+---
+
+### 🪟 Penerapan di Windows (10 / 11 / Server)
+
+#### Opsi 1: Peluncur Headless VBScript (Tanpa Jendela Hitam CMD)
+1. Klik dua kali file `Launch_UltiNetMon_Headless.vbs`.
+2. Script menjalankan `bootstrap.py` secara tersembunyi tanpa memunculkan jendela terminal hitam dan otomatis membuka browser default ke `http://localhost:7788`.
+3. Untuk menghentikan layanan, klik dua kali `Stop_UltiNetMon_Headless.vbs`.
+
+#### Opsi 2: Script Batch Windows
+* `ultinetmon_launcher.bat`: Menjalankan server dengan konsol log aktif.
+* `Stop_UltiNetMon.bat`: Menghentikan proses background Python.
+
+---
+
+### 🐧 Penerapan di Linux & Raspberry Pi
+
+#### Opsi 1: Layanan Otomatis Systemd (Mulai Otomatis Saat Booting)
+```bash
+# Daftarkan dan aktifkan service systemd
+chmod +x install_linux_service.sh
+sudo ./install_linux_service.sh
+
+# Manajemen layanan
+sudo systemctl status ultinetmon
+sudo systemctl restart ultinetmon
+sudo systemctl stop ultinetmon
+```
+
+#### Opsi 2: Menu Aplikasi Desktop (GNOME, KDE, XFCE)
+* Salin `UltiNetMon.desktop` ke folder aplikasi pengguna:
+```bash
+cp UltiNetMon.desktop ~/.local/share/applications/
+chmod +x ~/.local/share/applications/UltiNetMon.desktop
+```
 
 ---
 
@@ -73,71 +143,3 @@ chmod +x ~/.local/share/applications/UltiNetMon.desktop
 ```
 
 ---
-
-<a name="bahasa-indonesia"></a>
-## 🇮🇩 Bahasa Indonesia
-
-UltiNetMon Pro dilengkapi peluncur latar belakang (*headless*) yang disesuaikan secara khusus untuk setiap sistem operasi utama.
-
-### Kebutuhan Sistem
-* Python versi 3.7 atau lebih baru sudah terpasang.
-* Tidak memerlukan instalasi paket tambahan (`pip install`).
-
----
-
-### 🍎 Penerapan di macOS
-
-#### Opsi 1: Menubar Native & Aplikasi Headless (Direkomendasikan)
-1. Klik dua kali `UltiNetMon.app` atau buka melalui Spotlight.
-2. Layanan latar belakang akan berjalan di `http://localhost:7788`.
-3. Ikon status native Cocoa (`🛡️ UltiNetMon`) akan muncul di bilah menu atas macOS.
-4. Klik ikon menubar untuk melihat status aktif, membuka dashboard di browser, atau mematikan layanan.
-5. Untuk mematikan seluruh proses, klik dua kali `Stop UltiNetMon.app` atau pilih opsi **Quit** pada menubar.
-
-#### Opsi 2: Baris Perintah Terminal
-```bash
-# Menjalankan di latar belakang
-./ultinetmon_service.sh start
-
-# Memeriksa status proses
-./ultinetmon_service.sh status
-
-# Menghentikan layanan
-./ultinetmon_service.sh stop
-```
-
----
-
-### 🪟 Penerapan di Windows (10 / 11 / Server)
-
-#### Opsi 1: Peluncur Headless VBScript (Tanpa Jendela Hitam CMD)
-1. Klik dua kali file `Launch_UltiNetMon_Headless.vbs`.
-2. Script menjalankan `bootstrap.py` secara tersembunyi tanpa memunculkan jendela terminal hitam dan otomatis membuka browser default ke `http://localhost:7788`.
-3. Untuk menghentikan layanan, klik dua kali `Stop_UltiNetMon_Headless.vbs`.
-
-#### Opsi 2: Script Batch Windows
-* `ultinetmon_launcher.bat`: Menjalankan server dengan konsol log aktif.
-* `Stop_UltiNetMon.bat`: Menghentikan proses background Python.
-
----
-
-### 🐧 Penerapan di Linux & Raspberry Pi
-
-#### Opsi 1: Layanan Otomatis Systemd (Mulai Otomatis Saat Booting)
-```bash
-# Daftarkan dan aktifkan service systemd
-chmod +x install_linux_service.sh
-sudo ./install_linux_service.sh
-
-# Manajemen layanan
-sudo systemctl status ultinetmon
-sudo systemctl restart ultinetmon
-sudo systemctl stop ultinetmon
-```
-
-#### Opsi 2: Menu Aplikasi Desktop (GNOME, KDE, XFCE)
-* Salin `UltiNetMon.desktop` ke folder aplikasi pengguna:
-```bash
-cp UltiNetMon.desktop ~/.local/share/applications/
-chmod +x ~/.local/share/applications/UltiNetMon.desktop
-```

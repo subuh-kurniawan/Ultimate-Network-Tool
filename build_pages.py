@@ -3,6 +3,7 @@
 """
 UltiNetMon Pro — Static Docs HTML Generator
 Converts markdown documentation files into beautifully styled, bilingual HTML pages.
+Defaults to Bahasa Indonesia.
 Zero external dependencies (pure Python 3 stdlib).
 """
 
@@ -11,7 +12,7 @@ import re
 import html
 
 HTML_TEMPLATE = """<!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -379,16 +380,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <span class="brand-badge">SOC v2.8</span>
     </a>
     <nav>
-      <a href="index.html#features" id="nav_features">Features</a>
-      <a href="ARCHITECTURE.html" id="nav_arch">Architecture</a>
-      <a href="FEATURES.html" id="nav_feats">Capabilities</a>
-      <a href="CYBER_DEFENSE.html" id="nav_defense">Cyber Defense</a>
-      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Deployment</a>
+      <a href="index.html#features" id="nav_features">Fitur</a>
+      <a href="ARCHITECTURE.html" id="nav_arch">Arsitektur</a>
+      <a href="FEATURES.html" id="nav_feats">Kapabilitas</a>
+      <a href="CYBER_DEFENSE.html" id="nav_defense">Pertahanan Siber</a>
+      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Penerapan</a>
       <a href="API_REFERENCE.html" id="nav_api">API</a>
-      <a href="CREDITS.html" id="nav_credits">Credits</a>
+      <a href="CREDITS.html" id="nav_credits">Kredit</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">ID / EN</span></button>
+      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">🇮🇩 ID</span></button>
       <a href="https://github.com/subuh-kurniawan/Ultimate-Network-Tool" target="_blank" rel="noopener" class="github-link">
         <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -399,7 +400,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <!-- Main Content -->
   <main class="container">
     <div class="breadcrumb">
-      <a href="index.html">Home</a> &rsaquo; <span>{title}</span>
+      <a href="index.html">Beranda</a> &rsaquo; <span>{title}</span>
     </div>
 
     <article class="doc-content">
@@ -415,14 +416,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <!-- Footer -->
   <footer>
-    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Distributed under the MIT License.</p>
+    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Didistribusikan di bawah Lisensi MIT.</p>
     <p style="margin-top: 0.5rem;">
-      <a href="ARCHITECTURE.html">Architecture</a> &bull;
-      <a href="FEATURES.html">Features</a> &bull;
-      <a href="CYBER_DEFENSE.html">Cyber Defense</a> &bull;
-      <a href="DEPLOYMENT_GUIDE.html">Deployment</a> &bull;
-      <a href="API_REFERENCE.html">API Reference</a> &bull;
-      <a href="CREDITS.html">Credits</a>
+      <a href="ARCHITECTURE.html">Arsitektur</a> &bull;
+      <a href="FEATURES.html">Fitur</a> &bull;
+      <a href="CYBER_DEFENSE.html">Pertahanan Siber</a> &bull;
+      <a href="DEPLOYMENT_GUIDE.html">Penerapan</a> &bull;
+      <a href="API_REFERENCE.html">Referensi API</a> &bull;
+      <a href="CREDITS.html">Kredit</a>
     </p>
   </footer>
 
@@ -452,7 +453,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     
     function setLang(lang) {{
       currentLangSpan.textContent = lang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
-      const targetAnchor = lang === 'id' ? '#bahasa-indonesia' : '#english';
+      const targetAnchor = lang === 'en' ? '#english' : '#bahasa-indonesia';
       const el = document.querySelector(targetAnchor);
       if (el) {{
         el.scrollIntoView({{ behavior: 'smooth' }});
@@ -461,14 +462,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }}
 
     langToggleBtn.addEventListener('click', () => {{
-      const current = localStorage.getItem('ultinetmon_doc_lang') || 'en';
-      setLang(current === 'en' ? 'id' : 'en');
+      const current = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      setLang(current === 'id' ? 'en' : 'id');
     }});
 
     window.addEventListener('DOMContentLoaded', () => {{
-      const saved = localStorage.getItem('ultinetmon_doc_lang');
-      if (saved) {{
-        currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      const saved = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      if (saved === 'en') {{
+        const el = document.querySelector('#english');
+        if (el) el.scrollIntoView({{ behavior: 'smooth' }});
       }}
     }});
   </script>
@@ -589,43 +592,43 @@ PAGES = [
     {
         "source": "FEATURES.md",
         "output": "FEATURES.html",
-        "title": "Comprehensive Features & Capabilities",
-        "description": "Full breakdown of all 10 core subsystems: Topology Cartography, Threat Hunter, Sniffer, Cloud Telemetry, and AI Co-Pilot."
+        "title": "Fitur & Kapabilitas Lengkap",
+        "description": "Panduan mendalam 10 subsistem: Kartografi Topologi, Pemburu Ancaman, Sniffer, Telemetri Cloud, dan AI Co-Pilot."
     },
     {
         "source": "CREDITS.md",
         "output": "CREDITS.html",
-        "title": "Credits & Upstream Attributions",
-        "description": "Full attributions honoring Vedetta, LAN-Orangutan, L0p4Map, Project Deep Focus, Wireshark, NIST, and Cloudflare/Google DoH."
+        "title": "Kredit & Atribusi Upstream",
+        "description": "Penghargaan terbuka terhadap proyek Vedetta, LAN-Orangutan, L0p4Map, Project Deep Focus, Wireshark, NIST, dan Cloudflare/Google DoH."
     },
     {
         "source": "ARCHITECTURE.md",
         "output": "ARCHITECTURE.html",
-        "title": "Technical Architecture & System Blueprint",
-        "description": "System architecture, zero-dependency Python 3 standard library engine, concurrency pipeline, and packet processing model."
+        "title": "Arsitektur & Cetak Biru Sistem",
+        "description": "Arsitektur sistem, engine Python 3 murni tanpa dependencies, concurrency pipeline, dan pemrosesan paket."
     },
     {
         "source": "CYBER_DEFENSE.md",
         "output": "CYBER_DEFENSE.html",
-        "title": "Cyber Threat Hunting & Active Defense",
-        "description": "Deep dive into ARP poisoning audit, DNS-over-HTTPS verification, Rogue DHCP detection, and kernel host quarantine scripts."
+        "title": "Pertahanan Siber Aktif & Karantina Host",
+        "description": "Audit keracunan ARP, verifikasi DNS-over-HTTPS, deteksi Rogue DHCP, dan skrip karantina host."
     },
     {
         "source": "DEPLOYMENT_GUIDE.md",
         "output": "DEPLOYMENT_GUIDE.html",
-        "title": "Multiplatform Deployment Guide",
-        "description": "Deployment instructions for macOS (Native Menubar & App), Windows (Headless VBScript & Batch), and Linux (Systemd & Desktop)."
+        "title": "Panduan Penerapan Lintas Platform",
+        "description": "Instruksi penerapan macOS (Menubar & App), Windows (Headless VBScript), dan Linux (Systemd & Desktop)."
     },
     {
         "source": "API_REFERENCE.md",
         "output": "API_REFERENCE.html",
-        "title": "REST API Reference Specification",
-        "description": "Complete REST API endpoints specification for telemetry scraping, automated scans, and remote control."
+        "title": "Referensi Spesifikasi REST API",
+        "description": "Spesifikasi endpoint REST API lengkap untuk scraping telemetri, scan otomatis, dan kontrol."
     }
 ]
 
 def main():
-    print("Building HTML Documentation Pages for GitHub Pages...")
+    print("Building HTML Documentation Pages for GitHub Pages (Default: Bahasa Indonesia)...")
     for page in PAGES:
         src_path = os.path.join(DOCS_DIR, page["source"])
         out_path = os.path.join(DOCS_DIR, page["output"])
@@ -649,7 +652,7 @@ def main():
             
         print(f"✓ Generated: {out_path} ({len(final_html):,} bytes)")
 
-    print("\nAll HTML documentation pages generated successfully!")
+    print("\nAll HTML documentation pages regenerated successfully with default Bahasa Indonesia!")
 
 if __name__ == "__main__":
     main()

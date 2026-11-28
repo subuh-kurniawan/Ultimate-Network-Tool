@@ -1,6 +1,33 @@
 # 🏛️ Technical Architecture / Arsitektur Teknis
 
-[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
+
+---
+
+<a name="bahasa-indonesia"></a>
+## 🇮🇩 Bahasa Indonesia
+
+UltiNetMon Pro dirancang sebagai rangkaian intelijen Network Operations Center (NOC) dan Security Operations Center (SOC) kelas enterprise yang ringan. Beroperasi dengan **zero external dependencies**, sepenuhnya berjalan di atas pustaka standar Python 3.
+
+### 1. Filosofi Zero-Dependency
+* **Tanpa `pip install`**: Seluruh modul dibangun menggunakan modul bawaan Python 3: `socket`, `struct`, `urllib`, `ssl`, `json`, `concurrent.futures`, `http.server`, `subprocess`, `os`, `sys`, `time`, `re`.
+* **Portabilitas Lintas Platform**: Berjalan seragam di macOS (Darwin), Linux (Debian, Ubuntu, Arch, Alpine, Raspberry Pi OS), dan Windows (Windows 10, 11, Server).
+
+### 2. Jalur Penemuan & Pemindaian Jaringan Multithread
+* **Ping Sweep Cepat**: Menggunakan `ThreadPoolExecutor(max_workers=64)` untuk mengirimkan paket probe ke seluruh subnet `/24` dalam waktu kurang dari 3 detik.
+* **Ekstraksi Tabel Kernel ARP**: Mengurai tabel tetangga kernel sistem operasi (`/proc/net/arp` di Linux, `arp -an` di macOS, `arp -a` di Windows) untuk memetakan alamat MAC dan IP secara instan.
+* **Evidence Confidence Engine**: Menghitung probabilitas kepastian identitas perangkat (skor 0–100%) melalui formula pembobotan multi-indikator.
+
+### 3. Inspeksi Paket Mendalam & Diseksi Pasif TLS SNI
+* **Integrasi Raw Socket & BPF**: Menangkap frame jaringan L2/L3 menggunakan socket mentah (`AF_PACKET` pada Linux) atau sniffer native sistem.
+* **Diseksi TLS Client Hello**:
+  * Mendeteksi handshake TLS Type `0x16` dan Handshake Message `0x01` (Client Hello).
+  * Membaca daftar ekstensi TLS untuk menemukan Extension Type `0x0000` (Server Name Indication).
+  * Mengekstrak nama domain tujuan (seperti server cloud IoT Tuya, Apple iCloud, Google, AWS) secara pasif tanpa memerlukan instalasi sertifikat root/MITM.
+
+### 4. AI Co-Pilot Deterministik Offline
+* Berjalan 100% lokal tanpa API key dan tanpa membocorkan data topologi ke cloud pihak ketiga.
+* Memproses pohon keputusan heuristik untuk menganalisis anomali latensi, kerentanan IoT, ancaman ARP poisoning, serta memproduksi skrip mitigasi karantina firewall dalam hitungan milidetik.
 
 ---
 
@@ -65,28 +92,3 @@ UltiNetMon Pro is engineered as an enterprise-grade, lightweight Network Operati
 * Evaluates multi-dimensional state trees (latency distributions, open port combinations, rogue MAC appearances, packet error ratios) to output targeted executive triage reports and remediation scripts.
 
 ---
-
-<a name="bahasa-indonesia"></a>
-## 🇮🇩 Bahasa Indonesia
-
-UltiNetMon Pro dirancang sebagai rangkaian intelijen Network Operations Center (NOC) dan Security Operations Center (SOC) kelas enterprise yang ringan. Beroperasi dengan **zero external dependencies**, sepenuhnya berjalan di atas pustaka standar Python 3.
-
-### 1. Filosofi Zero-Dependency
-* **Tanpa `pip install`**: Seluruh modul dibangun menggunakan modul bawaan Python 3: `socket`, `struct`, `urllib`, `ssl`, `json`, `concurrent.futures`, `http.server`, `subprocess`, `os`, `sys`, `time`, `re`.
-* **Portabilitas Lintas Platform**: Berjalan seragam di macOS (Darwin), Linux (Debian, Ubuntu, Arch, Alpine, Raspberry Pi OS), dan Windows (Windows 10, 11, Server).
-
-### 2. Jalur Penemuan & Pemindaian Jaringan Multithread
-* **Ping Sweep Cepat**: Menggunakan `ThreadPoolExecutor(max_workers=64)` untuk mengirimkan paket probe ke seluruh subnet `/24` dalam waktu kurang dari 3 detik.
-* **Ekstraksi Tabel Kernel ARP**: Mengurai tabel tetangga kernel sistem operasi (`/proc/net/arp` di Linux, `arp -an` di macOS, `arp -a` di Windows) untuk memetakan alamat MAC dan IP secara instan.
-* **Evidence Confidence Engine**: Menghitung probabilitas kepastian identitas perangkat (skor 0–100%) melalui formula pembobotan multi-indikator.
-
-### 3. Inspeksi Paket Mendalam & Diseksi Pasif TLS SNI
-* **Integrasi Raw Socket & BPF**: Menangkap frame jaringan L2/L3 menggunakan socket mentah (`AF_PACKET` pada Linux) atau sniffer native sistem.
-* **Diseksi TLS Client Hello**:
-  * Mendeteksi handshake TLS Type `0x16` dan Handshake Message `0x01` (Client Hello).
-  * Membaca daftar ekstensi TLS untuk menemukan Extension Type `0x0000` (Server Name Indication).
-  * Mengekstrak nama domain tujuan (seperti server cloud IoT Tuya, Apple iCloud, Google, AWS) secara pasif tanpa memerlukan instalasi sertifikat root/MITM.
-
-### 4. AI Co-Pilot Deterministik Offline
-* Berjalan 100% lokal tanpa API key dan tanpa membocorkan data topologi ke cloud pihak ketiga.
-* Memproses pohon keputusan heuristik untuk menganalisis anomali latensi, kerentanan IoT, ancaman ARP poisoning, serta memproduksi skrip mitigasi karantina firewall dalam hitungan milidetik.

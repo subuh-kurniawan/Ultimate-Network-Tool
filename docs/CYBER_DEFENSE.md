@@ -1,6 +1,25 @@
 # 🛡️ Cyber Threat Hunting & Active Defense / Panduan Pertahanan Siber Aktif
 
-[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
+
+---
+
+<a name="bahasa-indonesia"></a>
+## 🇮🇩 Bahasa Indonesia
+
+UltiNetMon Pro dilengkapi mesin pemburu ancaman otonom yang dirancang sesuai standar penanganan insiden **NIST SP 800-61 Rev. 2**.
+
+### 1. Deteksi Keracunan Cache ARP (ARP Poisoning)
+Mesin secara periodik memeriksa tabel tetangga ARP kernel. Jika satu alamat MAC terikat ke lebih dari satu alamat IP unik aktif (di luar broadcast/multicast), sistem langsung menandai adanya potensi serangan Man-in-the-Middle (MITM).
+
+### 2. Verifikasi Integritas DNS (DoH RFC 8484)
+Resolusi DNS lokal untuk domain uji diverifikasi silang dengan kueri terenkripsi HTTPS ke resolver Cloudflare (`1.1.1.1`) dan Google (`8.8.8.8`). Ketidakcocokan hasil alamat IP mengungkap adanya pembajakan DNS oleh ISP atau penyerang lokal.
+
+### 3. Pertahanan Aktif: Penguncian ARP Statis
+Untuk mencegah penimpaan cache ARP oleh penyerang, UltiNetMon menghasilkan skrip penguncian tabel ARP statis otomatis.
+
+### 4. Generator Karantina Host Terisolasi
+Jika suatu perangkat terindikasi disusupi atau membahayakan jaringan, UltiNetMon menghasilkan aturan firewall kernel (`pfctl` di macOS dan `iptables` di Linux) untuk mengisolasi perangkat tersebut dari lalu lintas jaringan dalam 1 klik.
 
 ---
 
@@ -48,20 +67,3 @@ When a node is compromised, UltiNetMon generates a kernel-level isolate rule dro
   ```
 
 ---
-
-<a name="bahasa-indonesia"></a>
-## 🇮🇩 Bahasa Indonesia
-
-UltiNetMon Pro dilengkapi mesin pemburu ancaman otonom yang dirancang sesuai standar penanganan insiden **NIST SP 800-61 Rev. 2**.
-
-### 1. Deteksi Keracunan Cache ARP (ARP Poisoning)
-Mesin secara periodik memeriksa tabel tetangga ARP kernel. Jika satu alamat MAC terikat ke lebih dari satu alamat IP unik aktif (di luar broadcast/multicast), sistem langsung menandai adanya potensi serangan Man-in-the-Middle (MITM).
-
-### 2. Verifikasi Integritas DNS (DoH RFC 8484)
-Resolusi DNS lokal untuk domain uji diverifikasi silang dengan kueri terenkripsi HTTPS ke resolver Cloudflare (`1.1.1.1`) dan Google (`8.8.8.8`). Ketidakcocokan hasil alamat IP mengungkap adanya pembajakan DNS oleh ISP atau penyerang lokal.
-
-### 3. Pertahanan Aktif: Penguncian ARP Statis
-Untuk mencegah penimpaan cache ARP oleh penyerang, UltiNetMon menghasilkan skrip penguncian tabel ARP statis otomatis.
-
-### 4. Generator Karantina Host Terisolasi
-Jika suatu perangkat terindikasi disusupi atau membahayakan jaringan, UltiNetMon menghasilkan aturan firewall kernel (`pfctl` di macOS dan `iptables` di Linux) untuk mengisolasi perangkat tersebut dari lalu lintas jaringan dalam 1 klik.

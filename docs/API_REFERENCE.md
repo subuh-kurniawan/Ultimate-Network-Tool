@@ -1,6 +1,25 @@
 # 🔌 REST API Reference / Referensi REST API
 
-[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
+
+---
+
+<a name="bahasa-indonesia"></a>
+## 🇮🇩 Bahasa Indonesia
+
+UltiNetMon Pro menyediakan antarmuka REST API pada port `7788` untuk integrasi otomatisasi, pengumpulan data telemetri, dan orkestrasi jarak jauh.
+
+### URL Dasar
+```
+http://localhost:7788/api
+```
+
+### Daftar Endpoint Utama:
+1. `GET /api/devices`: Mendapatkan seluruh daftar inventaris perangkat jaringan beserta skor keyakinan identitas (*evidence score*).
+2. `POST /api/copilot/query`: Mengirimkan pertanyaan atau perintah analisis ke mesin AI Co-Pilot lokal.
+3. `GET /api/telemetry/destinations`: Mengambil daftar tujuan cloud eksternal hasil diseksi pasif TLS SNI.
+4. `GET /api/threats/audit`: Menjalankan audit ancaman siber (keracunan ARP, integritas DNS DoH, server DHCP liar).
+5. `POST /api/service/stop`: Mematikan daemon server latar belakang secara aman.
 
 ---
 
@@ -113,20 +132,3 @@ Executes an immediate cyber threat hunting sweep (ARP cache integrity, DNS-over-
 Gracefully stops the active UltiNetMon background service and unloads system hooks.
 
 ---
-
-<a name="bahasa-indonesia"></a>
-## 🇮🇩 Bahasa Indonesia
-
-UltiNetMon Pro menyediakan antarmuka REST API pada port `7788` untuk integrasi otomatisasi, pengumpulan data telemetri, dan orkestrasi jarak jauh.
-
-### URL Dasar
-```
-http://localhost:7788/api
-```
-
-### Daftar Endpoint Utama:
-1. `GET /api/devices`: Mendapatkan seluruh daftar inventaris perangkat jaringan beserta skor keyakinan identitas (*evidence score*).
-2. `POST /api/copilot/query`: Mengirimkan pertanyaan atau perintah analisis ke mesin AI Co-Pilot lokal.
-3. `GET /api/telemetry/destinations`: Mengambil daftar tujuan cloud eksternal hasil diseksi pasif TLS SNI.
-4. `GET /api/threats/audit`: Menjalankan audit ancaman siber (keracunan ARP, integritas DNS DoH, server DHCP liar).
-5. `POST /api/service/stop`: Mematikan daemon server latar belakang secara aman.

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multiplatform Deployment Guide — UltiNetMon Pro Docs</title>
-  <meta name="description" content="Deployment instructions for macOS (Native Menubar & App), Windows (Headless VBScript & Batch), and Linux (Systemd & Desktop).">
+  <title>Panduan Penerapan Lintas Platform — UltiNetMon Pro Docs</title>
+  <meta name="description" content="Instruksi penerapan macOS (Menubar & App), Windows (Headless VBScript), dan Linux (Systemd & Desktop).">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%22><text y=%2222%22 font-size=%2222%22>🛡️</text></svg>">
   <style>
     :root {
@@ -367,16 +367,16 @@
       <span class="brand-badge">SOC v2.8</span>
     </a>
     <nav>
-      <a href="index.html#features" id="nav_features">Features</a>
-      <a href="ARCHITECTURE.html" id="nav_arch">Architecture</a>
-      <a href="FEATURES.html" id="nav_feats">Capabilities</a>
-      <a href="CYBER_DEFENSE.html" id="nav_defense">Cyber Defense</a>
-      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Deployment</a>
+      <a href="index.html#features" id="nav_features">Fitur</a>
+      <a href="ARCHITECTURE.html" id="nav_arch">Arsitektur</a>
+      <a href="FEATURES.html" id="nav_feats">Kapabilitas</a>
+      <a href="CYBER_DEFENSE.html" id="nav_defense">Pertahanan Siber</a>
+      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Penerapan</a>
       <a href="API_REFERENCE.html" id="nav_api">API</a>
-      <a href="CREDITS.html" id="nav_credits">Credits</a>
+      <a href="CREDITS.html" id="nav_credits">Kredit</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">ID / EN</span></button>
+      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">🇮🇩 ID</span></button>
       <a href="https://github.com/subuh-kurniawan/Ultimate-Network-Tool" target="_blank" rel="noopener" class="github-link">
         <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -387,13 +387,75 @@
   <!-- Main Content -->
   <main class="container">
     <div class="breadcrumb">
-      <a href="index.html">Home</a> &rsaquo; <span>Multiplatform Deployment Guide</span>
+      <a href="index.html">Beranda</a> &rsaquo; <span>Panduan Penerapan Lintas Platform</span>
     </div>
 
     <article class="doc-content">
       <h1>🚀 Multiplatform Deployment Guide / Panduan Penerapan Lintas Platform</h1>
 
-<a href="#english">English</a> | <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<a href="#bahasa-indonesia">Bahasa Indonesia</a> | <a href="#english">English</a>
+<hr>
+<a name="bahasa-indonesia"></a>
+<h2>🇮🇩 Bahasa Indonesia</h2>
+
+<p>UltiNetMon Pro dilengkapi peluncur latar belakang (<em>headless</em>) yang disesuaikan secara khusus untuk setiap sistem operasi utama.</p>
+
+<h3>Kebutuhan Sistem</h3>
+<ul>
+<li>Python versi 3.7 atau lebih baru sudah terpasang.</li>
+<li>Tidak memerlukan instalasi paket tambahan (<code>pip install</code>).</li>
+</ul>
+<hr>
+<h3>🍎 Penerapan di macOS</h3>
+
+<h4>Opsi 1: Menubar Native & Aplikasi Headless (Direkomendasikan)</h4>
+<p>1. Klik dua kali <code>UltiNetMon.app</code> atau buka melalui Spotlight.</p>
+<p>2. Layanan latar belakang akan berjalan di <code>http://localhost:7788</code>.</p>
+<p>3. Ikon status native Cocoa (<code>🛡️ UltiNetMon</code>) akan muncul di bilah menu atas macOS.</p>
+<p>4. Klik ikon menubar untuk melihat status aktif, membuka dashboard di browser, atau mematikan layanan.</p>
+<p>5. Untuk mematikan seluruh proses, klik dua kali <code>Stop UltiNetMon.app</code> atau pilih opsi <strong>Quit</strong> pada menubar.</p>
+
+<h4>Opsi 2: Baris Perintah Terminal</h4>
+<p><pre><code class="language-bash"># Menjalankan di latar belakang</p>
+<p>./ultinetmon_service.sh start</p>
+
+<h1>Memeriksa status proses</h1>
+<p>./ultinetmon_service.sh status</p>
+
+<h1>Menghentikan layanan</h1>
+<p>./ultinetmon_service.sh stop</code></pre></p>
+<hr>
+<h3>🪟 Penerapan di Windows (10 / 11 / Server)</h3>
+
+<h4>Opsi 1: Peluncur Headless VBScript (Tanpa Jendela Hitam CMD)</h4>
+<p>1. Klik dua kali file <code>Launch_UltiNetMon_Headless.vbs</code>.</p>
+<p>2. Script menjalankan <code>bootstrap.py</code> secara tersembunyi tanpa memunculkan jendela terminal hitam dan otomatis membuka browser default ke <code>http://localhost:7788</code>.</p>
+<p>3. Untuk menghentikan layanan, klik dua kali <code>Stop_UltiNetMon_Headless.vbs</code>.</p>
+
+<h4>Opsi 2: Script Batch Windows</h4>
+<ul>
+<li><code>ultinetmon_launcher.bat</code>: Menjalankan server dengan konsol log aktif.</li>
+<li><code>Stop_UltiNetMon.bat</code>: Menghentikan proses background Python.</li>
+</ul>
+<hr>
+<h3>🐧 Penerapan di Linux & Raspberry Pi</h3>
+
+<h4>Opsi 1: Layanan Otomatis Systemd (Mulai Otomatis Saat Booting)</h4>
+<p><pre><code class="language-bash"># Daftarkan dan aktifkan service systemd</p>
+<p>chmod +x install_linux_service.sh</p>
+<p>sudo ./install_linux_service.sh</p>
+
+<h1>Manajemen layanan</h1>
+<p>sudo systemctl status ultinetmon</p>
+<p>sudo systemctl restart ultinetmon</p>
+<p>sudo systemctl stop ultinetmon</code></pre></p>
+
+<h4>Opsi 2: Menu Aplikasi Desktop (GNOME, KDE, XFCE)</h4>
+<ul>
+<li>Salin <code>UltiNetMon.desktop</code> ke folder aplikasi pengguna:</li>
+</ul>
+<p><pre><code class="language-bash">cp UltiNetMon.desktop ~/.local/share/applications/</p>
+<p>chmod +x ~/.local/share/applications/UltiNetMon.desktop</code></pre></p>
 <hr>
 <a name="english"></a>
 <h2>🇬🇧 English</h2>
@@ -457,68 +519,6 @@
 <p><pre><code class="language-bash">cp UltiNetMon.desktop ~/.local/share/applications/</p>
 <p>chmod +x ~/.local/share/applications/UltiNetMon.desktop</code></pre></p>
 <hr>
-<a name="bahasa-indonesia"></a>
-<h2>🇮🇩 Bahasa Indonesia</h2>
-
-<p>UltiNetMon Pro dilengkapi peluncur latar belakang (<em>headless</em>) yang disesuaikan secara khusus untuk setiap sistem operasi utama.</p>
-
-<h3>Kebutuhan Sistem</h3>
-<ul>
-<li>Python versi 3.7 atau lebih baru sudah terpasang.</li>
-<li>Tidak memerlukan instalasi paket tambahan (<code>pip install</code>).</li>
-</ul>
-<hr>
-<h3>🍎 Penerapan di macOS</h3>
-
-<h4>Opsi 1: Menubar Native & Aplikasi Headless (Direkomendasikan)</h4>
-<p>1. Klik dua kali <code>UltiNetMon.app</code> atau buka melalui Spotlight.</p>
-<p>2. Layanan latar belakang akan berjalan di <code>http://localhost:7788</code>.</p>
-<p>3. Ikon status native Cocoa (<code>🛡️ UltiNetMon</code>) akan muncul di bilah menu atas macOS.</p>
-<p>4. Klik ikon menubar untuk melihat status aktif, membuka dashboard di browser, atau mematikan layanan.</p>
-<p>5. Untuk mematikan seluruh proses, klik dua kali <code>Stop UltiNetMon.app</code> atau pilih opsi <strong>Quit</strong> pada menubar.</p>
-
-<h4>Opsi 2: Baris Perintah Terminal</h4>
-<p><pre><code class="language-bash"># Menjalankan di latar belakang</p>
-<p>./ultinetmon_service.sh start</p>
-
-<h1>Memeriksa status proses</h1>
-<p>./ultinetmon_service.sh status</p>
-
-<h1>Menghentikan layanan</h1>
-<p>./ultinetmon_service.sh stop</code></pre></p>
-<hr>
-<h3>🪟 Penerapan di Windows (10 / 11 / Server)</h3>
-
-<h4>Opsi 1: Peluncur Headless VBScript (Tanpa Jendela Hitam CMD)</h4>
-<p>1. Klik dua kali file <code>Launch_UltiNetMon_Headless.vbs</code>.</p>
-<p>2. Script menjalankan <code>bootstrap.py</code> secara tersembunyi tanpa memunculkan jendela terminal hitam dan otomatis membuka browser default ke <code>http://localhost:7788</code>.</p>
-<p>3. Untuk menghentikan layanan, klik dua kali <code>Stop_UltiNetMon_Headless.vbs</code>.</p>
-
-<h4>Opsi 2: Script Batch Windows</h4>
-<ul>
-<li><code>ultinetmon_launcher.bat</code>: Menjalankan server dengan konsol log aktif.</li>
-<li><code>Stop_UltiNetMon.bat</code>: Menghentikan proses background Python.</li>
-</ul>
-<hr>
-<h3>🐧 Penerapan di Linux & Raspberry Pi</h3>
-
-<h4>Opsi 1: Layanan Otomatis Systemd (Mulai Otomatis Saat Booting)</h4>
-<p><pre><code class="language-bash"># Daftarkan dan aktifkan service systemd</p>
-<p>chmod +x install_linux_service.sh</p>
-<p>sudo ./install_linux_service.sh</p>
-
-<h1>Manajemen layanan</h1>
-<p>sudo systemctl status ultinetmon</p>
-<p>sudo systemctl restart ultinetmon</p>
-<p>sudo systemctl stop ultinetmon</code></pre></p>
-
-<h4>Opsi 2: Menu Aplikasi Desktop (GNOME, KDE, XFCE)</h4>
-<ul>
-<li>Salin <code>UltiNetMon.desktop</code> ke folder aplikasi pengguna:</li>
-</ul>
-<p><pre><code class="language-bash">cp UltiNetMon.desktop ~/.local/share/applications/</p>
-<p>chmod +x ~/.local/share/applications/UltiNetMon.desktop</code></pre></p>
-
     </article>
   </main>
 
@@ -530,14 +530,14 @@
 
   <!-- Footer -->
   <footer>
-    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Distributed under the MIT License.</p>
+    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Didistribusikan di bawah Lisensi MIT.</p>
     <p style="margin-top: 0.5rem;">
-      <a href="ARCHITECTURE.html">Architecture</a> &bull;
-      <a href="FEATURES.html">Features</a> &bull;
-      <a href="CYBER_DEFENSE.html">Cyber Defense</a> &bull;
-      <a href="DEPLOYMENT_GUIDE.html">Deployment</a> &bull;
-      <a href="API_REFERENCE.html">API Reference</a> &bull;
-      <a href="CREDITS.html">Credits</a>
+      <a href="ARCHITECTURE.html">Arsitektur</a> &bull;
+      <a href="FEATURES.html">Fitur</a> &bull;
+      <a href="CYBER_DEFENSE.html">Pertahanan Siber</a> &bull;
+      <a href="DEPLOYMENT_GUIDE.html">Penerapan</a> &bull;
+      <a href="API_REFERENCE.html">Referensi API</a> &bull;
+      <a href="CREDITS.html">Kredit</a>
     </p>
   </footer>
 
@@ -567,7 +567,7 @@
     
     function setLang(lang) {
       currentLangSpan.textContent = lang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
-      const targetAnchor = lang === 'id' ? '#bahasa-indonesia' : '#english';
+      const targetAnchor = lang === 'en' ? '#english' : '#bahasa-indonesia';
       const el = document.querySelector(targetAnchor);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
@@ -576,14 +576,16 @@
     }
 
     langToggleBtn.addEventListener('click', () => {
-      const current = localStorage.getItem('ultinetmon_doc_lang') || 'en';
-      setLang(current === 'en' ? 'id' : 'en');
+      const current = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      setLang(current === 'id' ? 'en' : 'id');
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      const saved = localStorage.getItem('ultinetmon_doc_lang');
-      if (saved) {
-        currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      const saved = localStorage.getItem('ultinetmon_doc_lang') || 'id';
+      currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      if (saved === 'en') {
+        const el = document.querySelector('#english');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     });
   </script>

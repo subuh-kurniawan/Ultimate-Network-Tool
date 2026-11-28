@@ -1,6 +1,80 @@
 # 🌟 Comprehensive Feature Breakdown / Panduan Fitur Lengkap
 
-[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
+
+---
+
+<a name="bahasa-indonesia"></a>
+## 🇮🇩 Bahasa Indonesia
+
+UltiNetMon Pro menggabungkan 10 kapabilitas SOC/NOC kelas enterprise ke dalam satu aplikasi ringan.
+
+### 1. Kartografi Topologi Vektor dengan Time-Travel Drift Differ
+* **Kanvas Fisika Interaktif**: Graf vektor real-time menggunakan vis.js dengan simulasi gravitasi antar node.
+* **Pembagian Tingkat Hierarki**:
+  * **Tingkat 0**: WAN / Uplink Internet Publik.
+  * **Tingkat 1**: Router Gateway Utama (`192.168.0.1`).
+  * **Tingkat 2**: Access Point, Repeater WiFi, dan Switch Jaringan.
+  * **Tingkat 3**: Komputer, Laptop, Ponsel, dan Perangkat IoT.
+* **Time-Travel Drift Differ**: Membandingkan status jaringan saat ini dengan snapshot sebelumnya:
+  * 🟢 **NEW**: Perangkat baru yang baru bergabung.
+  * 🔴 **OFFLINE**: Perangkat yang terputus dari jaringan.
+  * 🟡 **DRIFT**: Perangkat yang mengalami perubahan IP atau atribut MAC.
+
+---
+
+### 2. Kategori Tiles & Donut Gauge Siklus Pemindaian
+* **Cincin Siklus Real-Time**: Gauge SVG donat yang memantau hitung mundur dan status pemindai latar belakang.
+* **Grup Filter Kategori**: Memilah perangkat berdasarkan peran fungsionalnya (Gateway, Apple, PC, Mobile, IoT).
+* **Sparkbar Histori 24 Jam**: Grafik mini keaktifan perangkat selama 24 jam terakhir.
+
+---
+
+### 3. Cyber Threat Hunter & Perisai Pertahanan Aktif
+* **Audit Keracunan ARP (ARP Poisoning)**: Mendeteksi serangan Man-in-the-Middle (MITM) saat ada alamat MAC duplikat yang mengklaim beberapa IP berbeda.
+* **Verifikasi Integritas DNS**: Mengaudit resolusi DNS lokal terhadap DNS terenkripsi (DoH) Cloudflare (`1.1.1.1`) dan Google (`8.8.8.8`) untuk mengungkap pembajakan DNS.
+* **Deteksi Rogue DHCP**: Mendeteksi server DHCP liar/palsu yang membagikan rute gateway salah.
+* **Perisai Pertahanan Aktif**: Menghasilkan perintah binding ARP statis (`arp -s`) untuk mengunci tabel ARP kernel.
+* **Generator Karantina Host**: Menghasilkan aturan firewall kernel (`pfctl` di macOS, `iptables` di Linux) untuk mengisolasi perangkat mencurigakan seketika.
+
+---
+
+### 4. Sniffer Paket Sekelas Wireshark & Ekspor PCAP
+* **Sniffer Native L2/L3**: Menangkap paket data langsung tanpa memerlukan library pihak ketiga.
+* **Dual-Pane Hex Dump**: Tampilan 16-byte kanonikal heksadesimal berdampingan dengan karakter teks ASCII.
+* **Diseksi Pohon Protokol**: Membedah header Ethernet II, IPv4, ARP, ICMP, TCP, dan UDP.
+* **Ekspor Biner PCAP**: Menghasilkan file `.pcap` biner yang dapat langsung dibuka di Wireshark.
+
+---
+
+### 5. Diseksi Pasif TLS SNI & Telemetri Cloud
+* **Pemetaan Cloud Tanpa Interupsi**: Membaca Server Name Indication (SNI) dari paket TLS Client Hello.
+* **Identifikasi Platform Cloud**: Memetakan koneksi perangkat IoT ke server cloud utama (Tuya, Apple, Google, AWS, Cloudflare, Xiaomi, Azure).
+
+---
+
+### 6. AI Co-Pilot Jaringan Offline
+* **Zero Cloud Leakage**: Berjalan 100% lokal tanpa API key dan tanpa membocorkan data jaringan ke internet.
+* **Skenario Triage 1-Klik**:
+  * 🩺 Diagnosis Latensi & Jitter
+  * 🛡️ Eksekusi Karantina Host Terisolasi
+  * ⚡ Optimasi Bufferbloat & Manajemen Antrean QoS
+  * 🚨 Penyelidikan Perangkat Asing (Rogue Device)
+* **Konsol Diagnostik Interaktif**: Mesin tanya-jawab berbasis penalaran aturan lokal.
+
+---
+
+### 7. Vedetta Network Doctor
+* **Addresses**: Mendeteksi tabrakan alamat IP ganda (*duplicate IP*).
+* **Drops**: Mendeteksi pemadaman serentak kelompok host.
+* **Restarts / Flapping**: Menandai link WiFi/LAN yang sering putus-nyambung.
+* **Latency**: Mengukur lonjakan latensi gateway terhadap batas normal.
+
+---
+
+### 8. Benchmark QoS Bufferbloat & Pengukur Bandwidth
+* Mengukur latensi dasar (*unloaded*) dibandingkan dengan latensi saat jalur penuh (*loaded*).
+* Memberikan nilai grade bufferbloat dari **A+** (sangat prima) hingga **F** (antrean buffer kritis).
 
 ---
 
@@ -97,75 +171,3 @@ UltiNetMon Pro integrates 10 enterprise SOC/NOC capabilities into a single light
 * Grades bufferbloat from **A+** (flawless QoS) down to **F** (critical buffer congestion).
 
 ---
-
-<a name="bahasa-indonesia"></a>
-## 🇮🇩 Bahasa Indonesia
-
-UltiNetMon Pro menggabungkan 10 kapabilitas SOC/NOC kelas enterprise ke dalam satu aplikasi ringan.
-
-### 1. Kartografi Topologi Vektor dengan Time-Travel Drift Differ
-* **Kanvas Fisika Interaktif**: Graf vektor real-time menggunakan vis.js dengan simulasi gravitasi antar node.
-* **Pembagian Tingkat Hierarki**:
-  * **Tingkat 0**: WAN / Uplink Internet Publik.
-  * **Tingkat 1**: Router Gateway Utama (`192.168.0.1`).
-  * **Tingkat 2**: Access Point, Repeater WiFi, dan Switch Jaringan.
-  * **Tingkat 3**: Komputer, Laptop, Ponsel, dan Perangkat IoT.
-* **Time-Travel Drift Differ**: Membandingkan status jaringan saat ini dengan snapshot sebelumnya:
-  * 🟢 **NEW**: Perangkat baru yang baru bergabung.
-  * 🔴 **OFFLINE**: Perangkat yang terputus dari jaringan.
-  * 🟡 **DRIFT**: Perangkat yang mengalami perubahan IP atau atribut MAC.
-
----
-
-### 2. Kategori Tiles & Donut Gauge Siklus Pemindaian
-* **Cincin Siklus Real-Time**: Gauge SVG donat yang memantau hitung mundur dan status pemindai latar belakang.
-* **Grup Filter Kategori**: Memilah perangkat berdasarkan peran fungsionalnya (Gateway, Apple, PC, Mobile, IoT).
-* **Sparkbar Histori 24 Jam**: Grafik mini keaktifan perangkat selama 24 jam terakhir.
-
----
-
-### 3. Cyber Threat Hunter & Perisai Pertahanan Aktif
-* **Audit Keracunan ARP (ARP Poisoning)**: Mendeteksi serangan Man-in-the-Middle (MITM) saat ada alamat MAC duplikat yang mengklaim beberapa IP berbeda.
-* **Verifikasi Integritas DNS**: Mengaudit resolusi DNS lokal terhadap DNS terenkripsi (DoH) Cloudflare (`1.1.1.1`) dan Google (`8.8.8.8`) untuk mengungkap pembajakan DNS.
-* **Deteksi Rogue DHCP**: Mendeteksi server DHCP liar/palsu yang membagikan rute gateway salah.
-* **Perisai Pertahanan Aktif**: Menghasilkan perintah binding ARP statis (`arp -s`) untuk mengunci tabel ARP kernel.
-* **Generator Karantina Host**: Menghasilkan aturan firewall kernel (`pfctl` di macOS, `iptables` di Linux) untuk mengisolasi perangkat mencurigakan seketika.
-
----
-
-### 4. Sniffer Paket Sekelas Wireshark & Ekspor PCAP
-* **Sniffer Native L2/L3**: Menangkap paket data langsung tanpa memerlukan library pihak ketiga.
-* **Dual-Pane Hex Dump**: Tampilan 16-byte kanonikal heksadesimal berdampingan dengan karakter teks ASCII.
-* **Diseksi Pohon Protokol**: Membedah header Ethernet II, IPv4, ARP, ICMP, TCP, dan UDP.
-* **Ekspor Biner PCAP**: Menghasilkan file `.pcap` biner yang dapat langsung dibuka di Wireshark.
-
----
-
-### 5. Diseksi Pasif TLS SNI & Telemetri Cloud
-* **Pemetaan Cloud Tanpa Interupsi**: Membaca Server Name Indication (SNI) dari paket TLS Client Hello.
-* **Identifikasi Platform Cloud**: Memetakan koneksi perangkat IoT ke server cloud utama (Tuya, Apple, Google, AWS, Cloudflare, Xiaomi, Azure).
-
----
-
-### 6. AI Co-Pilot Jaringan Offline
-* **Zero Cloud Leakage**: Berjalan 100% lokal tanpa API key dan tanpa membocorkan data jaringan ke internet.
-* **Skenario Triage 1-Klik**:
-  * 🩺 Diagnosis Latensi & Jitter
-  * 🛡️ Eksekusi Karantina Host Terisolasi
-  * ⚡ Optimasi Bufferbloat & Manajemen Antrean QoS
-  * 🚨 Penyelidikan Perangkat Asing (Rogue Device)
-* **Konsol Diagnostik Interaktif**: Mesin tanya-jawab berbasis penalaran aturan lokal.
-
----
-
-### 7. Vedetta Network Doctor
-* **Addresses**: Mendeteksi tabrakan alamat IP ganda (*duplicate IP*).
-* **Drops**: Mendeteksi pemadaman serentak kelompok host.
-* **Restarts / Flapping**: Menandai link WiFi/LAN yang sering putus-nyambung.
-* **Latency**: Mengukur lonjakan latensi gateway terhadap batas normal.
-
----
-
-### 8. Benchmark QoS Bufferbloat & Pengukur Bandwidth
-* Mengukur latensi dasar (*unloaded*) dibandingkan dengan latensi saat jalur penuh (*loaded*).
-* Memberikan nilai grade bufferbloat dari **A+** (sangat prima) hingga **F** (antrean buffer kritis).

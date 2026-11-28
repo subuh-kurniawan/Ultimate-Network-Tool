@@ -1,77 +1,6 @@
 # 📜 Credits & Attributions / Penghargaan & Referensi Proyek
 
-[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
-
----
-
-<a name="english"></a>
-## 🇬🇧 English
-
-**UltiNetMon Pro (Ultimate Network Tool)** is built upon the ingenuity, methodologies, and foundational codebases of several pioneering open-source projects, network security research tools, and RFC standards. We express our deepest gratitude and recognition to the authors, maintainers, and communities behind these innovations.
-
-### 🏛️ Core Project Inspirations & Codebase Ancestry
-
-#### 1. [Sived80/vedetta](https://github.com/Sived80/vedetta)
-* **Author / Project**: `Sived80` and the Vedetta Open-Source Contributors.
-* **Adopted Components & Concepts**:
-  * **2-Column Sticky Responsive UI Architecture**: Split dashboard layout separating persistent live telemetry from dynamic categorised device inventories.
-  * **Living Cycle Donut Gauge**: Real-time visual SVG cycle ring monitoring scan iteration progress and host availability thresholds.
-  * **Transparent Evidence Scoring Engine**: Probability and confidence scoring system (0–100%) attributing verifiable clues, chip manufacturer vs. consumer brand separation, and randomized/private MAC detection.
-  * **Network Doctor (4-Pillar Diagnostics)**: Automated background diagnostics auditing IP address collisions (`Addresses`), concurrent node dropouts (`Drops`), connection instability/flapping (`Restarts`), and gateway round-trip jitter (`Latency`).
-  * **Wake-on-LAN (WoL)**: RFC 7 UDP Magic Packet broadcasting engine.
-  * **Sentinel Watch & Privacy Exporter**: 24-hour new device detection, ignore filter lists, and vendor-preserving anonymized JSON/CSV export.
-  * **Offline IEEE OUI Dataset**: The foundational 1.8 MB MAC address vendor database allowing zero-network vendor resolution.
-
-#### 2. [291-Group/LAN-Orangutan](https://github.com/291-Group/LAN-Orangutan)
-* **Author / Project**: 291-Group.
-* **Adopted Components & Concepts**:
-  * **Persistent Host Inventory & State Storage**: State persistence across restarts using structured local JSON storage.
-  * **Network Snapshot & Time-Travel Diff Engine**: The snapshot differential logic comparing state $T_0$ vs $T_1$ to detect unauthorized devices, IP address hijacking, and hardware changes.
-  * **Custom Alias & Node Labeling**: Metadata override mechanism allowing network operators to annotate and tag critical nodes.
-
-#### 3. [HaxL0p4/L0p4Map](https://github.com/HaxL0p4/L0p4Map)
-* **Author / Project**: HaxL0p4.
-* **Adopted Components & Concepts**:
-  * **Hierarchical Topology Graph Concept**: Multi-tier visual mapping organizing the physical and logical layers (WAN $\to$ Gateway $\to$ Intermediate AP/Switch $\to$ Endpoints).
-  * **Role Inference Heuristics**: Automatic categorization of network devices based on listening socket signatures, open management ports (53, 67, 80, 443, 8080), and MAC characteristics.
-  * **TTL-based Operating System Fingerprinting**: Passive OS family classification via IP packet Time-To-Live responses (TTL $\le 64$: Linux/Android/iOS; TTL $\le 128$: Windows; TTL $\le 255$: Cisco/Network Appliance).
-  * **Multi-threaded Reconnaissance Port Scanner**: High-speed concurrent TCP SYN/Connect socket probing engine.
-
-#### 4. [Y0oshi/Project-Deep-Focus](https://github.com/Y0oshi/Project-Deep-Focus)
-* **Author / Project**: Y0oshi.
-* **Adopted Components & Concepts**:
-  * **Mini-Shodan IoT Vulnerability Probers**: Zero-dependency lightweight protocol probes inspecting high-risk services without heavy dependencies:
-    * **FTP Anonymous Probe** (Port 21): RFC 959 handshake checking `230 User logged in`.
-    * **VNC No-Auth RFB Probe** (Port 5900): RFB protocol negotiation checking `Security Type: None (1)`.
-    * **RTSP CCTV Unauthenticated Video Stream** (Port 554): `OPTIONS` method interrogation checking for unauthenticated `200 OK` vs `401 Unauthorized`.
-    * **MQTT Open Broker** (Port 1883): MQTT v3.1.1 `CONNECT` packet dispatch verifying public broker access.
-    * **SSH Banner & KEX Grabbing** (Port 22): SSH identification string parsing.
-    * **Web Title & Server Header Extraction** (Ports 80, 443, 8080, 8443).
-
-### 🛡️ Security Standards & External Tools
-
-#### 5. Wireshark & Libpcap Project
-* **Reference**: [Wireshark Foundation](https://www.wireshark.org/) & [Tcpdump/Libpcap](https://www.tcpdump.org/).
-* **Adopted In UltiNetMon**:
-  * **PCAP Global Header Format**: Standard binary packet capture specification (`magic_number: 0xa1b2c3d4`, `version: 2.4`, `linktype: 1` for Ethernet).
-  * **Protocol Dissection Hierarchy**: Standardized tree dissection format (Frame $\to$ Ethernet II $\to$ IPv4/ARP/ICMP $\to$ TCP/UDP $\to$ Application Payload).
-  * **Hex & ASCII Canonical Dump**: Dual-pane byte offset, 16-byte hexadecimal chunking, and printable ASCII representation identical to Wireshark's packet inspector.
-
-#### 6. NIST Special Publication 800-61 Rev. 2
-* **Reference**: National Institute of Standards and Technology (NIST) — *Computer Security Incident Handling Guide*.
-* **Adopted In UltiNetMon**:
-  * Incident containment and host isolation methodology applied in **Host Quarantine Generator** (`pfctl` packet filtering on macOS and `iptables` drop rules on Linux).
-  * Threat hunter triage scoring and risk matrix formulation.
-
-#### 7. Cloudflare DNS & Google Public DNS (DoH)
-* **Reference**: RFC 8484 (*DNS Queries over HTTPS*).
-* **Adopted In UltiNetMon**:
-  * Encrypted DNS resolvers (`https://cloudflare-dns.com/dns-query` and `https://dns.google/resolve`) used by the **DNS Integrity Verifier** to detect transparent DNS hijacking, poisoned ISP upstream caches, and local DNS spoofing.
-
-#### 8. Vis.js Community
-* **Reference**: [vis.js Network](https://visjs.github.io/vis-network/docs/network/).
-* **Adopted In UltiNetMon**:
-  * Force-directed physics canvas for real-time vector node cartography, hierarchical layout clustering, and custom node styling.
+[Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
 
 ---
 
@@ -146,3 +75,76 @@
 
 ---
 *Dibuat dan disusun dengan penuh dedikasi oleh Subuh Kurniawan bersama komunitas open source UltiNetMon.*
+
+---
+
+<a name="english"></a>
+## 🇬🇧 English
+
+**UltiNetMon Pro (Ultimate Network Tool)** is built upon the ingenuity, methodologies, and foundational codebases of several pioneering open-source projects, network security research tools, and RFC standards. We express our deepest gratitude and recognition to the authors, maintainers, and communities behind these innovations.
+
+### 🏛️ Core Project Inspirations & Codebase Ancestry
+
+#### 1. [Sived80/vedetta](https://github.com/Sived80/vedetta)
+* **Author / Project**: `Sived80` and the Vedetta Open-Source Contributors.
+* **Adopted Components & Concepts**:
+  * **2-Column Sticky Responsive UI Architecture**: Split dashboard layout separating persistent live telemetry from dynamic categorised device inventories.
+  * **Living Cycle Donut Gauge**: Real-time visual SVG cycle ring monitoring scan iteration progress and host availability thresholds.
+  * **Transparent Evidence Scoring Engine**: Probability and confidence scoring system (0–100%) attributing verifiable clues, chip manufacturer vs. consumer brand separation, and randomized/private MAC detection.
+  * **Network Doctor (4-Pillar Diagnostics)**: Automated background diagnostics auditing IP address collisions (`Addresses`), concurrent node dropouts (`Drops`), connection instability/flapping (`Restarts`), and gateway round-trip jitter (`Latency`).
+  * **Wake-on-LAN (WoL)**: RFC 7 UDP Magic Packet broadcasting engine.
+  * **Sentinel Watch & Privacy Exporter**: 24-hour new device detection, ignore filter lists, and vendor-preserving anonymized JSON/CSV export.
+  * **Offline IEEE OUI Dataset**: The foundational 1.8 MB MAC address vendor database allowing zero-network vendor resolution.
+
+#### 2. [291-Group/LAN-Orangutan](https://github.com/291-Group/LAN-Orangutan)
+* **Author / Project**: 291-Group.
+* **Adopted Components & Concepts**:
+  * **Persistent Host Inventory & State Storage**: State persistence across restarts using structured local JSON storage.
+  * **Network Snapshot & Time-Travel Diff Engine**: The snapshot differential logic comparing state $T_0$ vs $T_1$ to detect unauthorized devices, IP address hijacking, and hardware changes.
+  * **Custom Alias & Node Labeling**: Metadata override mechanism allowing network operators to annotate and tag critical nodes.
+
+#### 3. [HaxL0p4/L0p4Map](https://github.com/HaxL0p4/L0p4Map)
+* **Author / Project**: HaxL0p4.
+* **Adopted Components & Concepts**:
+  * **Hierarchical Topology Graph Concept**: Multi-tier visual mapping organizing the physical and logical layers (WAN $\to$ Gateway $\to$ Intermediate AP/Switch $\to$ Endpoints).
+  * **Role Inference Heuristics**: Automatic categorization of network devices based on listening socket signatures, open management ports (53, 67, 80, 443, 8080), and MAC characteristics.
+  * **TTL-based Operating System Fingerprinting**: Passive OS family classification via IP packet Time-To-Live responses (TTL $\le 64$: Linux/Android/iOS; TTL $\le 128$: Windows; TTL $\le 255$: Cisco/Network Appliance).
+  * **Multi-threaded Reconnaissance Port Scanner**: High-speed concurrent TCP SYN/Connect socket probing engine.
+
+#### 4. [Y0oshi/Project-Deep-Focus](https://github.com/Y0oshi/Project-Deep-Focus)
+* **Author / Project**: Y0oshi.
+* **Adopted Components & Concepts**:
+  * **Mini-Shodan IoT Vulnerability Probers**: Zero-dependency lightweight protocol probes inspecting high-risk services without heavy dependencies:
+    * **FTP Anonymous Probe** (Port 21): RFC 959 handshake checking `230 User logged in`.
+    * **VNC No-Auth RFB Probe** (Port 5900): RFB protocol negotiation checking `Security Type: None (1)`.
+    * **RTSP CCTV Unauthenticated Video Stream** (Port 554): `OPTIONS` method interrogation checking for unauthenticated `200 OK` vs `401 Unauthorized`.
+    * **MQTT Open Broker** (Port 1883): MQTT v3.1.1 `CONNECT` packet dispatch verifying public broker access.
+    * **SSH Banner & KEX Grabbing** (Port 22): SSH identification string parsing.
+    * **Web Title & Server Header Extraction** (Ports 80, 443, 8080, 8443).
+
+### 🛡️ Security Standards & External Tools
+
+#### 5. Wireshark & Libpcap Project
+* **Reference**: [Wireshark Foundation](https://www.wireshark.org/) & [Tcpdump/Libpcap](https://www.tcpdump.org/).
+* **Adopted In UltiNetMon**:
+  * **PCAP Global Header Format**: Standard binary packet capture specification (`magic_number: 0xa1b2c3d4`, `version: 2.4`, `linktype: 1` for Ethernet).
+  * **Protocol Dissection Hierarchy**: Standardized tree dissection format (Frame $\to$ Ethernet II $\to$ IPv4/ARP/ICMP $\to$ TCP/UDP $\to$ Application Payload).
+  * **Hex & ASCII Canonical Dump**: Dual-pane byte offset, 16-byte hexadecimal chunking, and printable ASCII representation identical to Wireshark's packet inspector.
+
+#### 6. NIST Special Publication 800-61 Rev. 2
+* **Reference**: National Institute of Standards and Technology (NIST) — *Computer Security Incident Handling Guide*.
+* **Adopted In UltiNetMon**:
+  * Incident containment and host isolation methodology applied in **Host Quarantine Generator** (`pfctl` packet filtering on macOS and `iptables` drop rules on Linux).
+  * Threat hunter triage scoring and risk matrix formulation.
+
+#### 7. Cloudflare DNS & Google Public DNS (DoH)
+* **Reference**: RFC 8484 (*DNS Queries over HTTPS*).
+* **Adopted In UltiNetMon**:
+  * Encrypted DNS resolvers (`https://cloudflare-dns.com/dns-query` and `https://dns.google/resolve`) used by the **DNS Integrity Verifier** to detect transparent DNS hijacking, poisoned ISP upstream caches, and local DNS spoofing.
+
+#### 8. Vis.js Community
+* **Reference**: [vis.js Network](https://visjs.github.io/vis-network/docs/network/).
+* **Adopted In UltiNetMon**:
+  * Force-directed physics canvas for real-time vector node cartography, hierarchical layout clustering, and custom node styling.
+
+---
