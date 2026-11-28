@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprehensive Features & Capabilities — UltiNetMon Pro Docs</title>
+  <meta name="description" content="Full breakdown of all 10 core subsystems: Topology Cartography, Threat Hunter, Sniffer, Cloud Telemetry, and AI Co-Pilot.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%22><text y=%2222%22 font-size=%2222%22>🛡️</text></svg>">
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #0f172a;
+      --bg-card: #1e293b;
+      --bg-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-emerald: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+      --border-color: #334155;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      background: linear-gradient(135deg, var(--accent-emerald), var(--accent-cyan));
+      color: #0b1120;
+      padding: 0.2rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-hover);
+    }
+
+    .github-link {
+      background: #24292f;
+      color: #fff;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #444d56;
+      transition: background 0.2s;
+    }
+
+    .github-link:hover { background: #32383f; }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Content Typography */
+    .doc-content h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .doc-content h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 2.75rem;
+      margin-bottom: 1rem;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      padding-bottom: 0.5rem;
+    }
+
+    .doc-content h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    .doc-content h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #e2e8f0;
+    }
+
+    .doc-content p {
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+
+    .doc-content ul, .doc-content ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.75rem;
+      color: #cbd5e1;
+    }
+
+    .doc-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    .doc-content a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .doc-content a:hover {
+      text-decoration: underline;
+    }
+
+    .doc-content hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-color);
+      margin: 3rem 0;
+    }
+
+    .doc-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      margin: 1.5rem 0 2rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .doc-content img:hover {
+      transform: scale(1.01);
+    }
+
+    /* Pre & Code */
+    pre {
+      background: #030712;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #38bdf8;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: rgba(30, 41, 59, 0.8);
+      color: #38bdf8;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      border: none;
+      color: inherit;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.75rem 0;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: rgba(51, 65, 85, 0.3);
+    }
+
+    /* Callout & Blockquote */
+    blockquote {
+      border-left: 4px solid var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      color: #e2e8f0;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--accent-cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="brand">
+      <span>🛡️ UltiNetMon Pro</span>
+      <span class="brand-badge">SOC v2.8</span>
+    </a>
+    <nav>
+      <a href="index.html#features" id="nav_features">Features</a>
+      <a href="ARCHITECTURE.html" id="nav_arch">Architecture</a>
+      <a href="FEATURES.html" id="nav_feats">Capabilities</a>
+      <a href="CYBER_DEFENSE.html" id="nav_defense">Cyber Defense</a>
+      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Deployment</a>
+      <a href="API_REFERENCE.html" id="nav_api">API</a>
+      <a href="CREDITS.html" id="nav_credits">Credits</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">ID / EN</span></button>
+      <a href="https://github.com/subuh-kurniawan/Ultimate-Network-Tool" target="_blank" rel="noopener" class="github-link">
+        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> &rsaquo; <span>Comprehensive Features & Capabilities</span>
+    </div>
+
+    <article class="doc-content">
+      <h1>🌟 Comprehensive Feature Breakdown / Panduan Fitur Lengkap</h1>
+
+<a href="#english">English</a> | <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<hr>
+<a name="english"></a>
+<h2>🇬🇧 English</h2>
+
+<p>UltiNetMon Pro integrates 10 enterprise SOC/NOC capabilities into a single lightweight platform.</p>
+
+<h3>1. Vector Topology Cartography with Time-Travel Drift Differ</h3>
+<img src="screenshots/topology_cartography.png" alt="Topology Cartography" loading="lazy">
+<ul>
+<li><strong>Interactive Physics Canvas</strong>: Real-time vector graph rendering powered by vis.js with dynamic cluster physics.</li>
+<li><strong>Hierarchical Node Tiering</strong>:</li>
+<li><strong>Tier 0</strong>: WAN / Public Internet Uplink.</li>
+<li><strong>Tier 1</strong>: Primary Gateway Router (<code>192.168.0.1</code>).</li>
+<li><strong>Tier 2</strong>: Intermediate Access Points, Repeaters, and Managed Switches.</li>
+<li><strong>Tier 3</strong>: Endpoints, Workstations, Mobile devices, and IoT hardware.</li>
+<li><strong>Time-Travel Drift Differ</strong>: Compares live network state against baseline snapshots:</li>
+<li>🟢 <strong>NEW</strong>: Nodes added since baseline.</li>
+<li>🔴 <strong>OFFLINE</strong>: Nodes absent since baseline.</li>
+<li>🟡 <strong>DRIFT</strong>: Devices that changed IP addresses or MAC properties.</li>
+</ul>
+<hr>
+<h3>2. Category Tiles & Living Cycle Donut Gauge</h3>
+<img src="screenshots/dashboard_overview.png" alt="Dashboard Overview" loading="lazy">
+<ul>
+<li><strong>Real-time Cycle Ring</strong>: Visual SVG donut ring monitoring background scanner health and countdown intervals.</li>
+<li><strong>Filter Tiles</strong>: Categorized view by device role:</li>
+<li>🌐 Gateway & Routers</li>
+<li>🍎 Apple & Mac Ecosystem</li>
+<li>💻 PC & Workstations</li>
+<li>📱 Mobile Devices</li>
+<li>📟 IoT & Smart Home Nodes</li>
+<li><strong>24-Hour Sparkbars</strong>: Visual presence history per device over the preceding 24 hours.</li>
+</ul>
+<hr>
+<h3>3. Cyber Threat Hunter & Active Defense Shield</h3>
+<img src="screenshots/threat_hunter_shield.png" alt="Cyber Threat Hunter" loading="lazy">
+<ul>
+<li><strong>ARP Cache Poisoning Auditor</strong>: Detects Man-in-the-Middle (MITM) attacks where duplicate MACs claim multiple unique IPs.</li>
+<li><strong>DNS Integrity Cross-Checker</strong>: Audits local DNS resolution against encrypted DNS-over-HTTPS (DoH) via Cloudflare (<code>1.1.1.1</code>) and Google (<code>8.8.8.8</code>) to uncover transparent DNS spoofing.</li>
+<li><strong>Rogue DHCP Detection</strong>: Identifies unauthorized secondary DHCP servers distributing conflicting gateway routes.</li>
+<li><strong>Active Defense Shield</strong>: Generates static kernel ARP binding commands (<code>arp -s</code>) to prevent cache poisoning.</li>
+<li><strong>Host Quarantine Generator</strong>: Generates kernel packet filtering rules (<code>pfctl</code> on macOS, <code>iptables</code> on Linux) to isolate compromised devices instantly.</li>
+</ul>
+<hr>
+<h3>4. Wireshark-Grade Packet Sniffer & PCAP Export</h3>
+<img src="screenshots/packet_sniffer_wireshark.png" alt="Packet Sniffer" loading="lazy">
+<ul>
+<li><strong>Native L2/L3 Sniffer</strong>: Captures packets directly without requiring external packet libraries.</li>
+<li><strong>Dual-Pane Hex Dump</strong>: Standard 16-byte canonical hex view alongside printable ASCII.</li>
+<li><strong>Protocol Tree Dissection</strong>: Unfolds Ethernet II, IPv4, ARP, ICMP, TCP, and UDP headers.</li>
+<li><strong>Binary PCAP Export</strong>: Generates <code>.pcap</code> files with standard libpcap global headers, ready for import into Wireshark.</li>
+</ul>
+<hr>
+<h3>5. Passive TLS SNI Dissection & Cloud Telemetry</h3>
+<img src="screenshots/cloud_telemetry.png" alt="Cloud Telemetry" loading="lazy">
+<ul>
+<li><strong>Zero-Touch Cloud Mapping</strong>: Extracts Server Name Indication (SNI) from TLS Client Hello packets.</li>
+<li><strong>Ecosystem Telemetry</strong>: Categorizes external cloud connections into major platforms:</li>
+<li>Tuya Smart / Smart Life IoT</li>
+<li>Apple iCloud & APNs Push</li>
+<li>Google Cloud & Firebase</li>
+<li>Amazon AWS</li>
+<li>Cloudflare Edge</li>
+<li>Xiaomi / Mijia</li>
+<li>Microsoft Azure</li>
+</ul>
+<hr>
+<h3>6. Offline AI Network Co-Pilot</h3>
+<img src="screenshots/ai_copilot.png" alt="AI Co-Pilot" loading="lazy">
+<ul>
+<li><strong>Zero Cloud Leakage</strong>: Runs 100% locally with zero external telemetry or LLM API keys.</li>
+<li><strong>1-Click Triage Scenarios</strong>:</li>
+<li>🩺 Latency & Jitter Diagnostic Audit</li>
+<li>🛡️ Zero-Trust Host Quarantine Execution</li>
+<li>⚡ Bufferbloat & QoS Optimization</li>
+<li>🚨 Rogue Device Identification</li>
+<li><strong>Interactive Diagnostic Console</strong>: Natural language query engine interpreting live SOC state.</li>
+</ul>
+<hr>
+<h3>7. Vedetta Network Doctor</h3>
+<img src="screenshots/network_doctor.png" alt="Network Doctor" loading="lazy">
+<ul>
+<li><strong>Addresses</strong>: Detects duplicate IP conflicts.</li>
+<li><strong>Drops</strong>: Analyzes simultaneous host disconnections.</li>
+<li><strong>Restarts / Flapping</strong>: Flags unstable physical or wireless links.</li>
+<li><strong>Latency</strong>: Gauges gateway round-trip time variance.</li>
+</ul>
+<hr>
+<h3>8. QoS Bufferbloat Benchmark & Bandwidth Meter</h3>
+<img src="screenshots/qos_bufferbloat.png" alt="QoS Benchmark" loading="lazy">
+<ul>
+<li>Measures unloaded baseline latency vs. loaded network latency.</li>
+<li>Grades bufferbloat from <strong>A+</strong> (flawless QoS) down to <strong>F</strong> (critical buffer congestion).</li>
+</ul>
+<hr>
+<a name="bahasa-indonesia"></a>
+<h2>🇮🇩 Bahasa Indonesia</h2>
+
+<p>UltiNetMon Pro menggabungkan 10 kapabilitas SOC/NOC kelas enterprise ke dalam satu aplikasi ringan.</p>
+
+<h3>1. Kartografi Topologi Vektor dengan Time-Travel Drift Differ</h3>
+<ul>
+<li><strong>Kanvas Fisika Interaktif</strong>: Graf vektor real-time menggunakan vis.js dengan simulasi gravitasi antar node.</li>
+<li><strong>Pembagian Tingkat Hierarki</strong>:</li>
+<li><strong>Tingkat 0</strong>: WAN / Uplink Internet Publik.</li>
+<li><strong>Tingkat 1</strong>: Router Gateway Utama (<code>192.168.0.1</code>).</li>
+<li><strong>Tingkat 2</strong>: Access Point, Repeater WiFi, dan Switch Jaringan.</li>
+<li><strong>Tingkat 3</strong>: Komputer, Laptop, Ponsel, dan Perangkat IoT.</li>
+<li><strong>Time-Travel Drift Differ</strong>: Membandingkan status jaringan saat ini dengan snapshot sebelumnya:</li>
+<li>🟢 <strong>NEW</strong>: Perangkat baru yang baru bergabung.</li>
+<li>🔴 <strong>OFFLINE</strong>: Perangkat yang terputus dari jaringan.</li>
+<li>🟡 <strong>DRIFT</strong>: Perangkat yang mengalami perubahan IP atau atribut MAC.</li>
+</ul>
+<hr>
+<h3>2. Kategori Tiles & Donut Gauge Siklus Pemindaian</h3>
+<ul>
+<li><strong>Cincin Siklus Real-Time</strong>: Gauge SVG donat yang memantau hitung mundur dan status pemindai latar belakang.</li>
+<li><strong>Grup Filter Kategori</strong>: Memilah perangkat berdasarkan peran fungsionalnya (Gateway, Apple, PC, Mobile, IoT).</li>
+<li><strong>Sparkbar Histori 24 Jam</strong>: Grafik mini keaktifan perangkat selama 24 jam terakhir.</li>
+</ul>
+<hr>
+<h3>3. Cyber Threat Hunter & Perisai Pertahanan Aktif</h3>
+<ul>
+<li><strong>Audit Keracunan ARP (ARP Poisoning)</strong>: Mendeteksi serangan Man-in-the-Middle (MITM) saat ada alamat MAC duplikat yang mengklaim beberapa IP berbeda.</li>
+<li><strong>Verifikasi Integritas DNS</strong>: Mengaudit resolusi DNS lokal terhadap DNS terenkripsi (DoH) Cloudflare (<code>1.1.1.1</code>) dan Google (<code>8.8.8.8</code>) untuk mengungkap pembajakan DNS.</li>
+<li><strong>Deteksi Rogue DHCP</strong>: Mendeteksi server DHCP liar/palsu yang membagikan rute gateway salah.</li>
+<li><strong>Perisai Pertahanan Aktif</strong>: Menghasilkan perintah binding ARP statis (<code>arp -s</code>) untuk mengunci tabel ARP kernel.</li>
+<li><strong>Generator Karantina Host</strong>: Menghasilkan aturan firewall kernel (<code>pfctl</code> di macOS, <code>iptables</code> di Linux) untuk mengisolasi perangkat mencurigakan seketika.</li>
+</ul>
+<hr>
+<h3>4. Sniffer Paket Sekelas Wireshark & Ekspor PCAP</h3>
+<ul>
+<li><strong>Sniffer Native L2/L3</strong>: Menangkap paket data langsung tanpa memerlukan library pihak ketiga.</li>
+<li><strong>Dual-Pane Hex Dump</strong>: Tampilan 16-byte kanonikal heksadesimal berdampingan dengan karakter teks ASCII.</li>
+<li><strong>Diseksi Pohon Protokol</strong>: Membedah header Ethernet II, IPv4, ARP, ICMP, TCP, dan UDP.</li>
+<li><strong>Ekspor Biner PCAP</strong>: Menghasilkan file <code>.pcap</code> biner yang dapat langsung dibuka di Wireshark.</li>
+</ul>
+<hr>
+<h3>5. Diseksi Pasif TLS SNI & Telemetri Cloud</h3>
+<ul>
+<li><strong>Pemetaan Cloud Tanpa Interupsi</strong>: Membaca Server Name Indication (SNI) dari paket TLS Client Hello.</li>
+<li><strong>Identifikasi Platform Cloud</strong>: Memetakan koneksi perangkat IoT ke server cloud utama (Tuya, Apple, Google, AWS, Cloudflare, Xiaomi, Azure).</li>
+</ul>
+<hr>
+<h3>6. AI Co-Pilot Jaringan Offline</h3>
+<ul>
+<li><strong>Zero Cloud Leakage</strong>: Berjalan 100% lokal tanpa API key dan tanpa membocorkan data jaringan ke internet.</li>
+<li><strong>Skenario Triage 1-Klik</strong>:</li>
+<li>🩺 Diagnosis Latensi & Jitter</li>
+<li>🛡️ Eksekusi Karantina Host Terisolasi</li>
+<li>⚡ Optimasi Bufferbloat & Manajemen Antrean QoS</li>
+<li>🚨 Penyelidikan Perangkat Asing (Rogue Device)</li>
+<li><strong>Konsol Diagnostik Interaktif</strong>: Mesin tanya-jawab berbasis penalaran aturan lokal.</li>
+</ul>
+<hr>
+<h3>7. Vedetta Network Doctor</h3>
+<p><em> <strong>Addresses</strong>: Mendeteksi tabrakan alamat IP ganda (</em>duplicate IP*).</p>
+<ul>
+<li><strong>Drops</strong>: Mendeteksi pemadaman serentak kelompok host.</li>
+<li><strong>Restarts / Flapping</strong>: Menandai link WiFi/LAN yang sering putus-nyambung.</li>
+<li><strong>Latency</strong>: Mengukur lonjakan latensi gateway terhadap batas normal.</li>
+</ul>
+<hr>
+<h3>8. Benchmark QoS Bufferbloat & Pengukur Bandwidth</h3>
+<p><em> Mengukur latensi dasar (</em>unloaded<em>) dibandingkan dengan latensi saat jalur penuh (</em>loaded*).</p>
+<ul>
+<li>Memberikan nilai grade bufferbloat dari <strong>A+</strong> (sangat prima) hingga <strong>F</strong> (antrean buffer kritis).</li>
+</ul>
+    </article>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img src="" alt="Enlarged Screenshot" class="lightbox-content" id="lightboxImg" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Distributed under the MIT License.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="ARCHITECTURE.html">Architecture</a> &bull;
+      <a href="FEATURES.html">Features</a> &bull;
+      <a href="CYBER_DEFENSE.html">Cyber Defense</a> &bull;
+      <a href="DEPLOYMENT_GUIDE.html">Deployment</a> &bull;
+      <a href="API_REFERENCE.html">API Reference</a> &bull;
+      <a href="CREDITS.html">Credits</a>
+    </p>
+  </footer>
+
+  <script>
+    // Lightbox for all images
+    document.querySelectorAll('.doc-content img').forEach(img => {
+      img.addEventListener('click', () => {
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        modalImg.src = img.src;
+        modal.classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Language switcher jumping between #english and #bahasa-indonesia anchors
+    const langToggleBtn = document.getElementById('langToggle');
+    const currentLangSpan = document.getElementById('currentLang');
+    
+    function setLang(lang) {
+      currentLangSpan.textContent = lang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      const targetAnchor = lang === 'id' ? '#bahasa-indonesia' : '#english';
+      const el = document.querySelector(targetAnchor);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+      localStorage.setItem('ultinetmon_doc_lang', lang);
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      const current = localStorage.getItem('ultinetmon_doc_lang') || 'en';
+      setLang(current === 'en' ? 'id' : 'en');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('ultinetmon_doc_lang');
+      if (saved) {
+        currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credits & Upstream Attributions — UltiNetMon Pro Docs</title>
+  <meta name="description" content="Full attributions honoring Vedetta, LAN-Orangutan, L0p4Map, Project Deep Focus, Wireshark, NIST, and Cloudflare/Google DoH.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%22><text y=%2222%22 font-size=%2222%22>🛡️</text></svg>">
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #0f172a;
+      --bg-card: #1e293b;
+      --bg-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-emerald: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+      --border-color: #334155;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      background: linear-gradient(135deg, var(--accent-emerald), var(--accent-cyan));
+      color: #0b1120;
+      padding: 0.2rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-hover);
+    }
+
+    .github-link {
+      background: #24292f;
+      color: #fff;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #444d56;
+      transition: background 0.2s;
+    }
+
+    .github-link:hover { background: #32383f; }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Content Typography */
+    .doc-content h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .doc-content h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 2.75rem;
+      margin-bottom: 1rem;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      padding-bottom: 0.5rem;
+    }
+
+    .doc-content h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    .doc-content h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #e2e8f0;
+    }
+
+    .doc-content p {
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+
+    .doc-content ul, .doc-content ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.75rem;
+      color: #cbd5e1;
+    }
+
+    .doc-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    .doc-content a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .doc-content a:hover {
+      text-decoration: underline;
+    }
+
+    .doc-content hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-color);
+      margin: 3rem 0;
+    }
+
+    .doc-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      margin: 1.5rem 0 2rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .doc-content img:hover {
+      transform: scale(1.01);
+    }
+
+    /* Pre & Code */
+    pre {
+      background: #030712;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #38bdf8;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: rgba(30, 41, 59, 0.8);
+      color: #38bdf8;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      border: none;
+      color: inherit;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.75rem 0;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: rgba(51, 65, 85, 0.3);
+    }
+
+    /* Callout & Blockquote */
+    blockquote {
+      border-left: 4px solid var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      color: #e2e8f0;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--accent-cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="brand">
+      <span>🛡️ UltiNetMon Pro</span>
+      <span class="brand-badge">SOC v2.8</span>
+    </a>
+    <nav>
+      <a href="index.html#features" id="nav_features">Features</a>
+      <a href="ARCHITECTURE.html" id="nav_arch">Architecture</a>
+      <a href="FEATURES.html" id="nav_feats">Capabilities</a>
+      <a href="CYBER_DEFENSE.html" id="nav_defense">Cyber Defense</a>
+      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Deployment</a>
+      <a href="API_REFERENCE.html" id="nav_api">API</a>
+      <a href="CREDITS.html" id="nav_credits">Credits</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">ID / EN</span></button>
+      <a href="https://github.com/subuh-kurniawan/Ultimate-Network-Tool" target="_blank" rel="noopener" class="github-link">
+        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> &rsaquo; <span>Credits & Upstream Attributions</span>
+    </div>
+
+    <article class="doc-content">
+      <h1>📜 Credits & Attributions / Penghargaan & Referensi Proyek</h1>
+
+<a href="#english">English</a> | <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<hr>
+<a name="english"></a>
+<h2>🇬🇧 English</h2>
+
+<p><strong>UltiNetMon Pro (Ultimate Network Tool)</strong> is built upon the ingenuity, methodologies, and foundational codebases of several pioneering open-source projects, network security research tools, and RFC standards. We express our deepest gratitude and recognition to the authors, maintainers, and communities behind these innovations.</p>
+
+<h3>🏛️ Core Project Inspirations & Codebase Ancestry</h3>
+
+<h4>1. <a href="https://github.com/Sived80/vedetta">Sived80/vedetta</a></h4>
+<ul>
+<li><strong>Author / Project</strong>: <code>Sived80</code> and the Vedetta Open-Source Contributors.</li>
+<li><strong>Adopted Components & Concepts</strong>:</li>
+<li><strong>2-Column Sticky Responsive UI Architecture</strong>: Split dashboard layout separating persistent live telemetry from dynamic categorised device inventories.</li>
+<li><strong>Living Cycle Donut Gauge</strong>: Real-time visual SVG cycle ring monitoring scan iteration progress and host availability thresholds.</li>
+<li><strong>Transparent Evidence Scoring Engine</strong>: Probability and confidence scoring system (0–100%) attributing verifiable clues, chip manufacturer vs. consumer brand separation, and randomized/private MAC detection.</li>
+<li><strong>Network Doctor (4-Pillar Diagnostics)</strong>: Automated background diagnostics auditing IP address collisions (<code>Addresses</code>), concurrent node dropouts (<code>Drops</code>), connection instability/flapping (<code>Restarts</code>), and gateway round-trip jitter (<code>Latency</code>).</li>
+<li><strong>Wake-on-LAN (WoL)</strong>: RFC 7 UDP Magic Packet broadcasting engine.</li>
+<li><strong>Sentinel Watch & Privacy Exporter</strong>: 24-hour new device detection, ignore filter lists, and vendor-preserving anonymized JSON/CSV export.</li>
+<li><strong>Offline IEEE OUI Dataset</strong>: The foundational 1.8 MB MAC address vendor database allowing zero-network vendor resolution.</li>
+</ul>
+<h4>2. <a href="https://github.com/291-Group/LAN-Orangutan">291-Group/LAN-Orangutan</a></h4>
+<ul>
+<li><strong>Author / Project</strong>: 291-Group.</li>
+<li><strong>Adopted Components & Concepts</strong>:</li>
+<li><strong>Persistent Host Inventory & State Storage</strong>: State persistence across restarts using structured local JSON storage.</li>
+<li><strong>Network Snapshot & Time-Travel Diff Engine</strong>: The snapshot differential logic comparing state $T_0$ vs $T_1$ to detect unauthorized devices, IP address hijacking, and hardware changes.</li>
+<li><strong>Custom Alias & Node Labeling</strong>: Metadata override mechanism allowing network operators to annotate and tag critical nodes.</li>
+</ul>
+<h4>3. <a href="https://github.com/HaxL0p4/L0p4Map">HaxL0p4/L0p4Map</a></h4>
+<ul>
+<li><strong>Author / Project</strong>: HaxL0p4.</li>
+<li><strong>Adopted Components & Concepts</strong>:</li>
+<li><strong>Hierarchical Topology Graph Concept</strong>: Multi-tier visual mapping organizing the physical and logical layers (WAN $\to$ Gateway $\to$ Intermediate AP/Switch $\to$ Endpoints).</li>
+<li><strong>Role Inference Heuristics</strong>: Automatic categorization of network devices based on listening socket signatures, open management ports (53, 67, 80, 443, 8080), and MAC characteristics.</li>
+<li><strong>TTL-based Operating System Fingerprinting</strong>: Passive OS family classification via IP packet Time-To-Live responses (TTL $\le 64$: Linux/Android/iOS; TTL $\le 128$: Windows; TTL $\le 255$: Cisco/Network Appliance).</li>
+<li><strong>Multi-threaded Reconnaissance Port Scanner</strong>: High-speed concurrent TCP SYN/Connect socket probing engine.</li>
+</ul>
+<h4>4. <a href="https://github.com/Y0oshi/Project-Deep-Focus">Y0oshi/Project-Deep-Focus</a></h4>
+<ul>
+<li><strong>Author / Project</strong>: Y0oshi.</li>
+<li><strong>Adopted Components & Concepts</strong>:</li>
+<li><strong>Mini-Shodan IoT Vulnerability Probers</strong>: Zero-dependency lightweight protocol probes inspecting high-risk services without heavy dependencies:</li>
+<li><strong>FTP Anonymous Probe</strong> (Port 21): RFC 959 handshake checking <code>230 User logged in</code>.</li>
+<li><strong>VNC No-Auth RFB Probe</strong> (Port 5900): RFB protocol negotiation checking <code>Security Type: None (1)</code>.</li>
+<li><strong>RTSP CCTV Unauthenticated Video Stream</strong> (Port 554): <code>OPTIONS</code> method interrogation checking for unauthenticated <code>200 OK</code> vs <code>401 Unauthorized</code>.</li>
+<li><strong>MQTT Open Broker</strong> (Port 1883): MQTT v3.1.1 <code>CONNECT</code> packet dispatch verifying public broker access.</li>
+<li><strong>SSH Banner & KEX Grabbing</strong> (Port 22): SSH identification string parsing.</li>
+<li><strong>Web Title & Server Header Extraction</strong> (Ports 80, 443, 8080, 8443).</li>
+</ul>
+<h3>🛡️ Security Standards & External Tools</h3>
+
+<h4>5. Wireshark & Libpcap Project</h4>
+<ul>
+<li><strong>Reference</strong>: <a href="https://www.wireshark.org/">Wireshark Foundation</a> & <a href="https://www.tcpdump.org/">Tcpdump/Libpcap</a>.</li>
+<li><strong>Adopted In UltiNetMon</strong>:</li>
+<li><strong>PCAP Global Header Format</strong>: Standard binary packet capture specification (<code>magic_number: 0xa1b2c3d4</code>, <code>version: 2.4</code>, <code>linktype: 1</code> for Ethernet).</li>
+<li><strong>Protocol Dissection Hierarchy</strong>: Standardized tree dissection format (Frame $\to$ Ethernet II $\to$ IPv4/ARP/ICMP $\to$ TCP/UDP $\to$ Application Payload).</li>
+<li><strong>Hex & ASCII Canonical Dump</strong>: Dual-pane byte offset, 16-byte hexadecimal chunking, and printable ASCII representation identical to Wireshark's packet inspector.</li>
+</ul>
+<h4>6. NIST Special Publication 800-61 Rev. 2</h4>
+<p><em> <strong>Reference</strong>: National Institute of Standards and Technology (NIST) — </em>Computer Security Incident Handling Guide*.</p>
+<ul>
+<li><strong>Adopted In UltiNetMon</strong>:</li>
+<li>Incident containment and host isolation methodology applied in <strong>Host Quarantine Generator</strong> (<code>pfctl</code> packet filtering on macOS and <code>iptables</code> drop rules on Linux).</li>
+<li>Threat hunter triage scoring and risk matrix formulation.</li>
+</ul>
+<h4>7. Cloudflare DNS & Google Public DNS (DoH)</h4>
+<p><em> <strong>Reference</strong>: RFC 8484 (</em>DNS Queries over HTTPS*).</p>
+<ul>
+<li><strong>Adopted In UltiNetMon</strong>:</li>
+<li>Encrypted DNS resolvers (<code>https://cloudflare-dns.com/dns-query</code> and <code>https://dns.google/resolve</code>) used by the <strong>DNS Integrity Verifier</strong> to detect transparent DNS hijacking, poisoned ISP upstream caches, and local DNS spoofing.</li>
+</ul>
+<h4>8. Vis.js Community</h4>
+<ul>
+<li><strong>Reference</strong>: <a href="https://visjs.github.io/vis-network/docs/network/">vis.js Network</a>.</li>
+<li><strong>Adopted In UltiNetMon</strong>:</li>
+<li>Force-directed physics canvas for real-time vector node cartography, hierarchical layout clustering, and custom node styling.</li>
+</ul>
+<hr>
+<a name="bahasa-indonesia"></a>
+<h2>🇮🇩 Bahasa Indonesia</h2>
+
+<p><strong>UltiNetMon Pro (Ultimate Network Tool)</strong> dibangun berlandaskan inovasi, metodologi, dan kode dasar dari beberapa proyek open-source terkemuka, riset keamanan siber, dan standar protokol RFC. Kami menyampaikan rasa hormat dan terima kasih yang mendalam kepada seluruh pembuat, pengelola, dan komunitas di balik inovasi berikut:</p>
+
+<h3>🏛️ Fondasi Utama Proyek & Leluhur Kode</h3>
+
+<h4>1. <a href="https://github.com/Sived80/vedetta">Sived80/vedetta</a></h4>
+<ul>
+<li><strong>Penulis / Proyek</strong>: <code>Sived80</code> dan Kontributor Open-Source Vedetta.</li>
+<li><strong>Komponen & Konsep yang Diadopsi</strong>:</li>
+<li><strong>Arsitektur UI Responsif 2-Kolom (Sticky)</strong>: Tata letak pemisahan data telemetri permanen di sebelah kiri dan inventaris perangkat dinamis di sebelah kanan.</li>
+<li><strong>Living Cycle Donut Gauge</strong>: Cincin SVG visual pemantau siklus pemindaian jaringan dan batas toleransi keberadaan host.</li>
+</ul>
+<p><em> <strong>Mesin Penilai Bukti Transparan (Evidence Scoring Engine)</strong>: Sistem kalkulasi kepastian identitas perangkat (0–100%) dengan daftar bukti terverifikasi (</em>verifiable clues*), pemisahan merk chip vs merk dagang konsumen, serta deteksi MAC acak/privat.</p>
+<ul>
+<li><strong>Network Doctor (4 Pilar Diagnostik)</strong>: Diagnostik latar belakang otomatis untuk tabrakan alamat IP (<code>Addresses</code>), pemadaman serentak kelompok host (<code>Drops</code>), koneksi tidak stabil/flapping (<code>Restarts</code>), dan variasi latensi gateway (<code>Latency</code>).</li>
+<li><strong>Wake-on-LAN (WoL)</strong>: Mesin transmisi broadcast paket UDP Magic Packet RFC 7.</li>
+</ul>
+<p><em> <strong>Sentinel Watch & Privacy Exporter</strong>: Deteksi perangkat baru dalam 24 jam terakhir, daftar abaikan (</em>ignore list*), dan ekspor data tersamar (anonymized JSON/CSV) yang tetap menjaga keaslian vendor OUI.</p>
+<ul>
+<li><strong>Database Offline IEEE OUI</strong>: Dataset vendor MAC sebesar 1.8 MB untuk pengenalan vendor tanpa koneksi internet.</li>
+</ul>
+<h4>2. <a href="https://github.com/291-Group/LAN-Orangutan">291-Group/LAN-Orangutan</a></h4>
+<ul>
+<li><strong>Penulis / Proyek</strong>: 291-Group.</li>
+<li><strong>Komponen & Konsep yang Diadopsi</strong>:</li>
+<li><strong>Penyimpanan Status & Inventaris Permanen</strong>: Ketahanan data inventaris di penyimpanan lokal berformat JSON.</li>
+<li><strong>Mesin Diff Snapshot Jaringan (Time-Travel)</strong>: Logika pembanding diferensial snapshot waktu $T_0$ vs $T_1$ untuk mendeteksi perangkat baru tanpa izin, pembajakan IP, dan perubahan hardware.</li>
+<li><strong>Pelabelan & Catatan Kustom</strong>: Kemampuan operator memberikan alias khusus dan catatan teknis pada masing-masing perangkat.</li>
+</ul>
+<h4>3. <a href="https://github.com/HaxL0p4/L0p4Map">HaxL0p4/L0p4Map</a></h4>
+<ul>
+<li><strong>Penulis / Proyek</strong>: HaxL0p4.</li>
+<li><strong>Komponen & Konsep yang Diadopsi</strong>:</li>
+<li><strong>Konsep Graf Topologi Hierarkis</strong>: Pemetaan visual multi-tingkat (WAN $\to$ Gateway $\to$ AP/Switch Perantara $\to$ Klien Akhir).</li>
+<li><strong>Heuristik Inferensi Peran (Role Inference)</strong>: Pengelompokan perangkat otomatis berdasarkan pola port terbuka (53, 67, 80, 443, 8080) dan karakteristik MAC.</li>
+<li><strong>Fingerprinting Sistem Operasi Berbasis TTL</strong>: Klasifikasi keluarga OS pasif lewat Time-To-Live paket IP (TTL $\le 64$: Linux/Android/iOS; TTL $\le 128$: Windows; TTL $\le 255$: Cisco/Network Appliance).</li>
+<li><strong>Port Scanner Reconnaissance Multithread</strong>: Pemindaian port TCP SYN/Connect konkuren berkecepatan tinggi.</li>
+</ul>
+<h4>4. <a href="https://github.com/Y0oshi/Project-Deep-Focus">Y0oshi/Project-Deep-Focus</a></h4>
+<ul>
+<li><strong>Penulis / Proyek</strong>: Y0oshi.</li>
+<li><strong>Komponen & Konsep yang Diadopsi</strong>:</li>
+<li><strong>Probe Kerentanan IoT Mini-Shodan</strong>: Modul audit layanan berisiko tinggi tanpa ketergantungan library luar:</li>
+<li><strong>Probe FTP Anonymous</strong> (Port 21): Handshake RFC 959 memeriksa izin masuk <code>230 User logged in</code>.</li>
+<li><strong>Probe VNC Tanpa Sandi RFB</strong> (Port 5900): Negosiasi RFB mendeteksi <code>Security Type: None (1)</code>.</li>
+<li><strong>Probe RTSP Kamera CCTV Tanpa Sandi</strong> (Port 554): Interogasi metode <code>OPTIONS</code> mendeteksi stream terbuka <code>200 OK</code> vs terkunci <code>401 Unauthorized</code>.</li>
+<li><strong>Probe MQTT Terbuka</strong> (Port 1883): Dispatch paket <code>CONNECT</code> MQTT v3.1.1 mendeteksi broker IoT publik tanpa autentikasi.</li>
+<li><strong>Pengambilan Banner & KEX SSH</strong> (Port 22): Parsing string identifikasi protokol SSH.</li>
+<li><strong>Ekstraksi Judul Web & Header Server</strong> (Port 80, 443, 8080, 8443).</li>
+</ul>
+<h3>🛡️ Standar Keamanan & Alat Eksternal</h3>
+
+<h4>5. Proyek Wireshark & Libpcap</h4>
+<ul>
+<li><strong>Referensi</strong>: <a href="https://www.wireshark.org/">Wireshark Foundation</a> & <a href="https://www.tcpdump.org/">Tcpdump/Libpcap</a>.</li>
+<li><strong>Diadopsi pada UltiNetMon</strong>:</li>
+<li><strong>Format Header Global PCAP</strong>: Standar biner penangkapan paket (<code>magic_number: 0xa1b2c3d4</code>, <code>version: 2.4</code>, <code>linktype: 1</code>).</li>
+<li><strong>Hierarki Diseksi Protokol</strong>: Struktur pohon inspeksi (Frame $\to$ Ethernet II $\to$ IPv4/ARP/ICMP $\to$ TCP/UDP $\to$ Payload Aplikasi).</li>
+<li><strong>Dump Heksadesimal & ASCII</strong>: Tampilan kanonikal 16-byte hex dengan padanan karakter ASCII cetak menyerupai antarmuka asli Wireshark.</li>
+</ul>
+<h4>6. NIST Special Publication 800-61 Rev. 2</h4>
+<p><em> <strong>Referensi</strong>: National Institute of Standards and Technology (NIST) — </em>Panduan Penanganan Insiden Keamanan Komputer*.</p>
+<ul>
+<li><strong>Diadopsi pada UltiNetMon</strong>:</li>
+<li>Metodologi isolasi host dan penahanan ancaman pada <strong>Generator Karantina Host</strong> (<code>pfctl</code> di macOS dan aturan drop <code>iptables</code> di Linux).</li>
+<li>Formulasi matriks risiko dan penentuan prioritas mitigasi insiden jaringan.</li>
+</ul>
+<h4>7. Cloudflare DNS & Google Public DNS (DoH)</h4>
+<p><em> <strong>Referensi</strong>: RFC 8484 (</em>DNS Queries over HTTPS*).</p>
+<ul>
+<li><strong>Diadopsi pada UltiNetMon</strong>:</li>
+<li>Resolver DNS terenkripsi (<code>cloudflare-dns.com</code> dan <code>dns.google</code>) untuk mendeteksi pembajakan DNS lokal, ISP transparent proxying, dan cache poisoning.</li>
+</ul>
+<h4>8. Komunitas Vis.js</h4>
+<ul>
+<li><strong>Referensi</strong>: <a href="https://visjs.github.io/vis-network/docs/network/">vis.js Network</a>.</li>
+<li><strong>Diadopsi pada UltiNetMon</strong>:</li>
+<li>Mesin simulasi fisika kanvas untuk visualisasi graf topologi vektor dinamis real-time.</li>
+</ul>
+<hr>
+<em>Dibuat dan disusun dengan penuh dedikasi oleh Subuh Kurniawan bersama komunitas open source UltiNetMon.</em>
+
+    </article>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img src="" alt="Enlarged Screenshot" class="lightbox-content" id="lightboxImg" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Distributed under the MIT License.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="ARCHITECTURE.html">Architecture</a> &bull;
+      <a href="FEATURES.html">Features</a> &bull;
+      <a href="CYBER_DEFENSE.html">Cyber Defense</a> &bull;
+      <a href="DEPLOYMENT_GUIDE.html">Deployment</a> &bull;
+      <a href="API_REFERENCE.html">API Reference</a> &bull;
+      <a href="CREDITS.html">Credits</a>
+    </p>
+  </footer>
+
+  <script>
+    // Lightbox for all images
+    document.querySelectorAll('.doc-content img').forEach(img => {
+      img.addEventListener('click', () => {
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        modalImg.src = img.src;
+        modal.classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Language switcher jumping between #english and #bahasa-indonesia anchors
+    const langToggleBtn = document.getElementById('langToggle');
+    const currentLangSpan = document.getElementById('currentLang');
+    
+    function setLang(lang) {
+      currentLangSpan.textContent = lang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      const targetAnchor = lang === 'id' ? '#bahasa-indonesia' : '#english';
+      const el = document.querySelector(targetAnchor);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+      localStorage.setItem('ultinetmon_doc_lang', lang);
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      const current = localStorage.getItem('ultinetmon_doc_lang') || 'en';
+      setLang(current === 'en' ? 'id' : 'en');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('ultinetmon_doc_lang');
+      if (saved) {
+        currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      }
+    });
+  </script>
+</body>
+</html>

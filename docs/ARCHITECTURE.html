@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Architecture & System Blueprint — UltiNetMon Pro Docs</title>
+  <meta name="description" content="System architecture, zero-dependency Python 3 standard library engine, concurrency pipeline, and packet processing model.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%22><text y=%2222%22 font-size=%2222%22>🛡️</text></svg>">
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #0f172a;
+      --bg-card: #1e293b;
+      --bg-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-emerald: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+      --border-color: #334155;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      background: linear-gradient(135deg, var(--accent-emerald), var(--accent-cyan));
+      color: #0b1120;
+      padding: 0.2rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-hover);
+    }
+
+    .github-link {
+      background: #24292f;
+      color: #fff;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #444d56;
+      transition: background 0.2s;
+    }
+
+    .github-link:hover { background: #32383f; }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Content Typography */
+    .doc-content h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .doc-content h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 2.75rem;
+      margin-bottom: 1rem;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      padding-bottom: 0.5rem;
+    }
+
+    .doc-content h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    .doc-content h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #e2e8f0;
+    }
+
+    .doc-content p {
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+
+    .doc-content ul, .doc-content ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.75rem;
+      color: #cbd5e1;
+    }
+
+    .doc-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    .doc-content a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .doc-content a:hover {
+      text-decoration: underline;
+    }
+
+    .doc-content hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-color);
+      margin: 3rem 0;
+    }
+
+    .doc-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      margin: 1.5rem 0 2rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .doc-content img:hover {
+      transform: scale(1.01);
+    }
+
+    /* Pre & Code */
+    pre {
+      background: #030712;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #38bdf8;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: rgba(30, 41, 59, 0.8);
+      color: #38bdf8;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      border: none;
+      color: inherit;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.75rem 0;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: rgba(51, 65, 85, 0.3);
+    }
+
+    /* Callout & Blockquote */
+    blockquote {
+      border-left: 4px solid var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      color: #e2e8f0;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--accent-cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="brand">
+      <span>🛡️ UltiNetMon Pro</span>
+      <span class="brand-badge">SOC v2.8</span>
+    </a>
+    <nav>
+      <a href="index.html#features" id="nav_features">Features</a>
+      <a href="ARCHITECTURE.html" id="nav_arch">Architecture</a>
+      <a href="FEATURES.html" id="nav_feats">Capabilities</a>
+      <a href="CYBER_DEFENSE.html" id="nav_defense">Cyber Defense</a>
+      <a href="DEPLOYMENT_GUIDE.html" id="nav_deploy">Deployment</a>
+      <a href="API_REFERENCE.html" id="nav_api">API</a>
+      <a href="CREDITS.html" id="nav_credits">Credits</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langToggle">🌐 <span id="currentLang">ID / EN</span></button>
+      <a href="https://github.com/subuh-kurniawan/Ultimate-Network-Tool" target="_blank" rel="noopener" class="github-link">
+        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> &rsaquo; <span>Technical Architecture & System Blueprint</span>
+    </div>
+
+    <article class="doc-content">
+      <h1>🏛️ Technical Architecture / Arsitektur Teknis</h1>
+
+<a href="#english">English</a> | <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<hr>
+<a name="english"></a>
+<h2>🇬🇧 English</h2>
+
+<p>UltiNetMon Pro is engineered as an enterprise-grade, lightweight Network Operations Center (NOC) and Security Operations Center (SOC) intelligence suite. It functions with <strong>zero third-party dependencies</strong>, running entirely on the Python 3 standard library.</p>
+
+<p><pre><code class="language-">+------------------------------------------+</p>
+<table>
+<tr><td>Web Dashboard &amp; Native UI</td></tr>
+<tr><td>(vis.js Canvas, Cocoa Menubar, CSS3)</td></tr>
+</table>
+<p>+--------------------+---------------------+</p>
+<p>| HTTP / REST API (Port 7788)</p>
+<p>+--------------------+---------------------+</p>
+<table>
+<tr><td>netscan.py Core Server</td></tr>
+<tr><td>(BaseHTTPRequestHandler)</td></tr>
+</table>
+<p>+----+-------------------------------+-----+</p>
+<table>
+</table>
+<p>+-------------------+---------------+   +-----------+-------------------+</p>
+<table>
+<tr><td>Reconnaissance &amp; Discovery</td><td></td><td>Deep Security &amp; Telemetry</td></tr>
+<tr><td>- ARP Cache Reader (Proc/Sys)</td><td></td><td>- Passive TLS SNI Dissector</td></tr>
+<tr><td>- Multi-threaded Ping Sweep</td><td></td><td>- Mini-Shodan Vulnerability</td></tr>
+<tr><td>- IEEE OUI Vendor Mapper</td><td></td><td>- Wireshark-Grade Sniffer</td></tr>
+<tr><td>- TTL-based OS Fingerprinter</td><td></td><td>- DNS Integrity (DoH RFC8484)</td></tr>
+</table>
+<p>+-------------------+---------------+   +-----------+-------------------+</p>
+<table>
+</table>
+<p>+---------------+---------------+</p>
+<table>
+<tr><td></td></tr>
+</table>
+<p>+--------------------+---------------------+</p>
+<table>
+<tr><td>Deterministic Offline AI Co-Pilot</td></tr>
+<tr><td>- Latency &amp; Jitter Triage Heuristics</td></tr>
+<tr><td>- Dynamic Threat Containment Generator</td></tr>
+<tr><td>- Bufferbloat &amp; QoS Analyzer</td></tr>
+</table>
+<p>+--------------------+---------------------+</p>
+<table>
+<tr><td></td></tr>
+</table>
+<p>+--------------------+---------------------+</p>
+<table>
+<tr><td>Persistent Storage Engine</td></tr>
+<tr><td>(.ultinetmon_data/<em>.json, </em>.pcap)</td></tr>
+</table>
+<p>+------------------------------------------+</code></pre></p>
+
+<h3>1. Zero-Dependency Engine</h3>
+<ul>
+<li><strong>No <code>pip install</code> required</strong>: Uses only standard library modules: <code>socket</code>, <code>struct</code>, <code>urllib</code>, <code>ssl</code>, <code>json</code>, <code>concurrent.futures</code>, <code>http.server</code>, <code>subprocess</code>, <code>os</code>, <code>sys</code>, <code>time</code>, <code>re</code>.</li>
+<li><strong>Cross-Platform Portability</strong>: Executes identically across macOS (Darwin), Linux (Debian, Ubuntu, Arch, Alpine, Raspberry Pi OS), and Windows (Windows 10, 11, Server).</li>
+</ul>
+<h3>2. Multi-threaded Discovery & Scanner Pipeline</h3>
+<ul>
+<li><strong>High-Speed Ping Sweep</strong>: Utilizes <code>concurrent.futures.ThreadPoolExecutor(max_workers=64)</code> to dispatch fast ICMP echo or UDP probing packets across the local subnet <code>/24</code> in under 3 seconds.</li>
+<li><strong>ARP Table Ingestion</strong>: Reads OS kernel neighbor tables (<code>/proc/net/arp</code> on Linux, <code>arp -an</code> on macOS, <code>arp -a</code> on Windows) to extract MAC-to-IP relationships.</li>
+<li><strong>Evidence Confidence Engine</strong>: Calculates device certainty (0–100%) through weighted heuristics:</li>
+</ul>
+<p>$$\text{Score} = w_{\text{OUI}} + w_{\text{mDNS}} + w_{\text{Ports}} + w_{\text{TTL}} + w_{\text{HTTP}}$$</p>
+
+<h3>3. Deep Packet Inspection & Passive TLS SNI Engine</h3>
+<ul>
+<li><strong>Raw Socket & BPF Integration</strong>: Captures L2/L3 frames using raw sockets (<code>AF_PACKET</code> on Linux) or system-level sniffers.</li>
+<li><strong>TLS Client Hello Dissector</strong>:</li>
+<li>Scans for TLS Handshake Type <code>0x16</code> and Handshake Message <code>0x01</code> (Client Hello).</li>
+<li>Traverses TLS Cipher Suites and Extensions to locate Extension Type <code>0x0000</code> (Server Name Indication).</li>
+</ul>
+<p><em> Extracts fully qualified domain names (e.g., <code></em>.tuyaeu.com</code>, <code>gateway.icloud.com</code>, <code>mqtt.googleapis.com</code>) without decrypting payloads or installing MITM certificates.</p>
+
+<h3>4. Deterministic Offline AI Co-Pilot</h3>
+<ul>
+<li>Runs locally with <strong>zero external cloud calls</strong> to prevent network configuration and IP address leaks.</li>
+<li>Evaluates multi-dimensional state trees (latency distributions, open port combinations, rogue MAC appearances, packet error ratios) to output targeted executive triage reports and remediation scripts.</li>
+</ul>
+<hr>
+<a name="bahasa-indonesia"></a>
+<h2>🇮🇩 Bahasa Indonesia</h2>
+
+<p>UltiNetMon Pro dirancang sebagai rangkaian intelijen Network Operations Center (NOC) dan Security Operations Center (SOC) kelas enterprise yang ringan. Beroperasi dengan <strong>zero external dependencies</strong>, sepenuhnya berjalan di atas pustaka standar Python 3.</p>
+
+<h3>1. Filosofi Zero-Dependency</h3>
+<ul>
+<li><strong>Tanpa <code>pip install</code></strong>: Seluruh modul dibangun menggunakan modul bawaan Python 3: <code>socket</code>, <code>struct</code>, <code>urllib</code>, <code>ssl</code>, <code>json</code>, <code>concurrent.futures</code>, <code>http.server</code>, <code>subprocess</code>, <code>os</code>, <code>sys</code>, <code>time</code>, <code>re</code>.</li>
+<li><strong>Portabilitas Lintas Platform</strong>: Berjalan seragam di macOS (Darwin), Linux (Debian, Ubuntu, Arch, Alpine, Raspberry Pi OS), dan Windows (Windows 10, 11, Server).</li>
+</ul>
+<h3>2. Jalur Penemuan & Pemindaian Jaringan Multithread</h3>
+<ul>
+<li><strong>Ping Sweep Cepat</strong>: Menggunakan <code>ThreadPoolExecutor(max_workers=64)</code> untuk mengirimkan paket probe ke seluruh subnet <code>/24</code> dalam waktu kurang dari 3 detik.</li>
+<li><strong>Ekstraksi Tabel Kernel ARP</strong>: Mengurai tabel tetangga kernel sistem operasi (<code>/proc/net/arp</code> di Linux, <code>arp -an</code> di macOS, <code>arp -a</code> di Windows) untuk memetakan alamat MAC dan IP secara instan.</li>
+<li><strong>Evidence Confidence Engine</strong>: Menghitung probabilitas kepastian identitas perangkat (skor 0–100%) melalui formula pembobotan multi-indikator.</li>
+</ul>
+<h3>3. Inspeksi Paket Mendalam & Diseksi Pasif TLS SNI</h3>
+<ul>
+<li><strong>Integrasi Raw Socket & BPF</strong>: Menangkap frame jaringan L2/L3 menggunakan socket mentah (<code>AF_PACKET</code> pada Linux) atau sniffer native sistem.</li>
+<li><strong>Diseksi TLS Client Hello</strong>:</li>
+<li>Mendeteksi handshake TLS Type <code>0x16</code> dan Handshake Message <code>0x01</code> (Client Hello).</li>
+<li>Membaca daftar ekstensi TLS untuk menemukan Extension Type <code>0x0000</code> (Server Name Indication).</li>
+<li>Mengekstrak nama domain tujuan (seperti server cloud IoT Tuya, Apple iCloud, Google, AWS) secara pasif tanpa memerlukan instalasi sertifikat root/MITM.</li>
+</ul>
+<h3>4. AI Co-Pilot Deterministik Offline</h3>
+<ul>
+<li>Berjalan 100% lokal tanpa API key dan tanpa membocorkan data topologi ke cloud pihak ketiga.</li>
+<li>Memproses pohon keputusan heuristik untuk menganalisis anomali latensi, kerentanan IoT, ancaman ARP poisoning, serta memproduksi skrip mitigasi karantina firewall dalam hitungan milidetik.</li>
+</ul>
+    </article>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img src="" alt="Enlarged Screenshot" class="lightbox-content" id="lightboxImg" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>UltiNetMon Pro (Ultimate Network Tool) &copy; 2026 Subuh Kurniawan. Distributed under the MIT License.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="ARCHITECTURE.html">Architecture</a> &bull;
+      <a href="FEATURES.html">Features</a> &bull;
+      <a href="CYBER_DEFENSE.html">Cyber Defense</a> &bull;
+      <a href="DEPLOYMENT_GUIDE.html">Deployment</a> &bull;
+      <a href="API_REFERENCE.html">API Reference</a> &bull;
+      <a href="CREDITS.html">Credits</a>
+    </p>
+  </footer>
+
+  <script>
+    // Lightbox for all images
+    document.querySelectorAll('.doc-content img').forEach(img => {
+      img.addEventListener('click', () => {
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        modalImg.src = img.src;
+        modal.classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Language switcher jumping between #english and #bahasa-indonesia anchors
+    const langToggleBtn = document.getElementById('langToggle');
+    const currentLangSpan = document.getElementById('currentLang');
+    
+    function setLang(lang) {
+      currentLangSpan.textContent = lang === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      const targetAnchor = lang === 'id' ? '#bahasa-indonesia' : '#english';
+      const el = document.querySelector(targetAnchor);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+      localStorage.setItem('ultinetmon_doc_lang', lang);
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      const current = localStorage.getItem('ultinetmon_doc_lang') || 'en';
+      setLang(current === 'en' ? 'id' : 'en');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('ultinetmon_doc_lang');
+      if (saved) {
+        currentLangSpan.textContent = saved === 'en' ? '🇬🇧 EN' : '🇮🇩 ID';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-0%20external%20(Pure%20Stdlib)-brightgreen.svg)]()
 [![Platform](https://img.shields.io/badge/platform-macOS%20|%20Windows%20|%20Linux%20|%20Raspberry%20Pi-lightgrey.svg)]()
 
+> 🌐 **Live Documentation Portal / Portal Dokumentasi Web**: [https://subuh-kurniawan.github.io/Ultimate-Network-Tool/](https://subuh-kurniawan.github.io/Ultimate-Network-Tool/)
+
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 
 ---
